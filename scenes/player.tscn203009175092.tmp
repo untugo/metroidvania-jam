@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://br5r2ckil35is"]
+
+[ext_resource type="Script" uid="uid://c37mbqpknbk86" path="res://scripts/player scripts/references.gd" id="1_smehm"]
+[ext_resource type="Texture2D" uid="uid://b7n2gxcd8rxmu" path="res://assets/textures/icon.svg" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://bat2wv1lxk2ll" path="res://scenes/UI/debug_ui.tscn" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://6341lixl4ox8" path="res://assets/textures/arrow.png" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://csmy8ycycfqb0" path="res://scripts/player scripts/character_controller.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://dfi1dyr3i54vx" path="res://scripts/player scripts/camera_controller.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://657ashe4v6co" path="res://scripts/player scripts/hand_controller.gd" id="6_fjrip"]
+[ext_resource type="PackedScene" uid="uid://dkoa5p2fxrarr" path="res://scenes/UI/character_ui.tscn" id="7_fjrip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(44, 44)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i6s0i"]
+radius = 128.0
+
+[node name="Player" type="CharacterBody2D" unique_id=493283035]
+collision_layer = 2
+collision_mask = 17
+floor_stop_on_slope = false
+platform_floor_layers = 4294901761
+script = ExtResource("1_smehm")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=144124934]
+offset = Vector2(0, -180)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.05
+drag_bottom_margin = 0.05
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1838671677]
+scale = Vector2(0.33984378, 0.33984378)
+texture = ExtResource("2_qhqgy")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=435047521]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="AimPivot" type="Node2D" parent="." unique_id=1289252302]
+visible = false
+
+[node name="Arrow" type="Sprite2D" parent="AimPivot" unique_id=523096140]
+position = Vector2(100, 0)
+rotation = -3.1415925
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_qhqgy")
+
+[node name="Marker" type="Marker2D" parent="AimPivot" unique_id=619537302]
+visible = false
+position = Vector2(64, -1.08420204e-19)
+rotation = -3.1415925
+scale = Vector2(0.05, 0.05)
+
+[node name="Raycast" type="RayCast2D" parent="AimPivot" unique_id=853726013]
+target_position = Vector2(800, 0)
+collision_mask = 40
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Hand" type="Node2D" parent="." unique_id=167739036 node_paths=PackedStringArray("aim_pivot", "ray_cast", "movement_component", "hand_socket", "camera")]
+script = ExtResource("6_fjrip")
+aim_pivot = NodePath("../AimPivot")
+ray_cast = NodePath("../AimPivot/Raycast")
+movement_component = NodePath("../Movement Component")
+hand_socket = NodePath("hand socket")
+camera = NodePath("../Camera Component")
+
+[node name="reach" type="Area2D" parent="Hand" unique_id=1457743706]
+scale = Vector2(0.7599976, 0.7599976)
+collision_layer = 0
+collision_mask = 40
+
+[node name="reach collision" type="CollisionShape2D" parent="Hand/reach" unique_id=373248502]
+shape = SubResource("CircleShape2D_i6s0i")
+debug_color = Color(13.50434, 13.50434, 13.50434, 0)
+
+[node name="hand socket" type="Marker2D" parent="Hand" unique_id=1901988939]
+
+[node name="Camera Component" type="Node" parent="." unique_id=364050083 node_paths=PackedStringArray("camera", "body")]
+script = ExtResource("5_qlg0r")
+camera = NodePath("../Camera")
+body = NodePath("..")
+
+[node name="Movement Component" type="Node" parent="." unique_id=792971925 node_paths=PackedStringArray("body")]
+script = ExtResource("4_dqkch")
+body = NodePath("..")
+
+[node name="DebugUI" parent="." unique_id=731995366 instance=ExtResource("2_tuyoq")]
+
+[node name="debug text" parent="DebugUI/canvas layer/MarginContainer" parent_id_path=PackedInt32Array(731995366, 1766528258) index="0" unique_id=375816776 node_paths=PackedStringArray("body", "camera", "hand")]
+body = NodePath("../../../..")
+camera = NodePath("../../../../Camera Component")
+hand = NodePath("../../../../Hand")
+
+[node name="CharacterUI" parent="." unique_id=419915950 instance=ExtResource("7_fjrip")]
+
+[connection signal="body_entered" from="Hand/reach" to="Hand" method="_on_reach_body_entered"]
+[connection signal="body_exited" from="Hand/reach" to="Hand" method="_on_reach_body_exited"]
+
+[editable path="DebugUI"]

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AbilityResource" format=3 uid="uid://dqrmn53rsdke6"]
+
+[ext_resource type="Script" uid="uid://bcck7esti8pwb" path="res://resources/abilitiies/ability_data.gd" id="1_ex0s5"]
+
+[resource]
+script = ExtResource("1_ex0s5")
+ability_name = "ring"
+ability_dsecryption = "it's heavy, and lost... might as well be yours now"

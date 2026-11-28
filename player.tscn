@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://br5r2ckil35is"]
 
+[ext_resource type="Script" uid="uid://c37mbqpknbk86" path="res://scripts/player scripts/references.gd" id="1_smehm"]
 [ext_resource type="Texture2D" uid="uid://b7n2gxcd8rxmu" path="res://assets/textures/icon.svg" id="2_qhqgy"]
-[ext_resource type="PackedScene" uid="uid://bat2wv1lxk2ll" path="res://debug/debug UI.tscn" id="2_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://bat2wv1lxk2ll" path="res://scenes/UI/debug_ui.tscn" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://6341lixl4ox8" path="res://assets/textures/arrow.png" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://csmy8ycycfqb0" path="res://scripts/player scripts/character_controller.gd" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://dfi1dyr3i54vx" path="res://scripts/player scripts/camera_controller.gd" id="5_qlg0r"]
 [ext_resource type="Script" uid="uid://657ashe4v6co" path="res://scripts/player scripts/hand_controller.gd" id="6_fjrip"]
+[ext_resource type="PackedScene" uid="uid://dkoa5p2fxrarr" path="res://scenes/UI/UI character/character_ui.tscn" id="7_fjrip"]
+[ext_resource type="Script" uid="uid://b7qrtf8yav00o" path="res://scripts/player scripts/ring_manager.gd" id="7_ur7pv"]
+[ext_resource type="Script" uid="uid://dhk0oicx1dwl0" path="res://scripts/player scripts/ability_manager.gd" id="7_y4r1p"]
+[ext_resource type="PackedScene" uid="uid://6yd8lt31i26i" path="res://scenes/UI/UI game/game_ui.tscn" id="11_nvl01"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(44, 44)
@@ -18,10 +23,9 @@ collision_layer = 2
 collision_mask = 17
 floor_stop_on_slope = false
 platform_floor_layers = 4294901761
+script = ExtResource("1_smehm")
 
-[node name="Cameras" type="Node2D" parent="." unique_id=1850579589]
-
-[node name="MovementCamera" type="Camera2D" parent="Cameras" unique_id=144124934]
+[node name="Camera" type="Camera2D" parent="." unique_id=144124934]
 offset = Vector2(0, -180)
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
@@ -32,10 +36,6 @@ drag_top_margin = 0.05
 drag_bottom_margin = 0.05
 editor_draw_limits = true
 editor_draw_drag_margin = true
-
-[node name="RingCamera" type="Camera2D" parent="Cameras" unique_id=1144879320]
-limit_enabled = false
-position_smoothing_speed = 7.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1838671677]
 scale = Vector2(0.33984378, 0.33984378)
@@ -54,18 +54,25 @@ scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_qhqgy")
 
 [node name="Marker" type="Marker2D" parent="AimPivot" unique_id=619537302]
+visible = false
 position = Vector2(64, -1.08420204e-19)
 rotation = -3.1415925
 scale = Vector2(0.05, 0.05)
 
-[node name="Marker2" type="Marker2D" parent="AimPivot" unique_id=1684678065]
-position = Vector2(-48, -48.000004)
-scale = Vector2(0.00037093257, 0.0047649518)
+[node name="Raycast" type="RayCast2D" parent="AimPivot" unique_id=853726013]
+target_position = Vector2(800, 0)
+collision_mask = 40
+collide_with_areas = true
+collide_with_bodies = false
 
-[node name="Hand" type="Node2D" parent="." unique_id=167739036 node_paths=PackedStringArray("aim_pivot", "movement_component")]
+[node name="Hand" type="Node2D" parent="." unique_id=167739036 node_paths=PackedStringArray("aim_pivot", "ray_cast", "movement_component", "ring_manager", "hand_socket", "camera")]
 script = ExtResource("6_fjrip")
 aim_pivot = NodePath("../AimPivot")
+ray_cast = NodePath("../AimPivot/Raycast")
 movement_component = NodePath("../Movement Component")
+ring_manager = NodePath("../Ring Manager")
+hand_socket = NodePath("hand socket")
+camera = NodePath("../Camera Component")
 
 [node name="reach" type="Area2D" parent="Hand" unique_id=1457743706]
 scale = Vector2(0.7599976, 0.7599976)
@@ -78,21 +85,35 @@ debug_color = Color(13.50434, 13.50434, 13.50434, 0)
 
 [node name="hand socket" type="Marker2D" parent="Hand" unique_id=1901988939]
 
-[node name="Camera Component" type="Node" parent="." unique_id=364050083 node_paths=PackedStringArray("camera", "body", "marker")]
-script = ExtResource("5_qlg0r")
-camera = NodePath("../Cameras/MovementCamera")
-body = NodePath("..")
-marker = NodePath("../AimPivot/Marker")
-
 [node name="Movement Component" type="Node" parent="." unique_id=792971925 node_paths=PackedStringArray("body")]
 script = ExtResource("4_dqkch")
 body = NodePath("..")
 
+[node name="Camera Component" type="Node" parent="." unique_id=364050083 node_paths=PackedStringArray("camera", "body")]
+script = ExtResource("5_qlg0r")
+camera = NodePath("../Camera")
+body = NodePath("..")
+
+[node name="Ability Manager" type="Node" parent="." unique_id=863223910]
+script = ExtResource("7_y4r1p")
+
+[node name="Ring Manager" type="Node" parent="." unique_id=116460632]
+script = ExtResource("7_ur7pv")
+
 [node name="DebugUI" parent="." unique_id=731995366 instance=ExtResource("2_tuyoq")]
 
-[node name="debug text" parent="DebugUI/canvas layer/MarginContainer" parent_id_path=PackedInt32Array(731995366, 1766528258) index="0" unique_id=375816776 node_paths=PackedStringArray("body", "hand")]
+[node name="debug text" parent="DebugUI/canvas layer/MarginContainer" parent_id_path=PackedInt32Array(731995366, 1766528258) index="0" unique_id=375816776 node_paths=PackedStringArray("body", "ring_manager", "camera", "hand")]
 body = NodePath("../../../..")
+ring_manager = NodePath("../../../../Ring Manager")
+camera = NodePath("../../../../Camera Component")
 hand = NodePath("../../../../Hand")
+
+[node name="CharacterUI" parent="." unique_id=419915950 node_paths=PackedStringArray("player") instance=ExtResource("7_fjrip")]
+player = NodePath("..")
+
+[node name="GameUI" parent="." unique_id=1943771930 node_paths=PackedStringArray("player") instance=ExtResource("11_nvl01")]
+visible = false
+player = NodePath("..")
 
 [connection signal="body_entered" from="Hand/reach" to="Hand" method="_on_reach_body_entered"]
 [connection signal="body_exited" from="Hand/reach" to="Hand" method="_on_reach_body_exited"]
