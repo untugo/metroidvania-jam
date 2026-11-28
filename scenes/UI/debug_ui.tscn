@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bat2wv1lxk2ll"]
 
-[ext_resource type="Script" uid="uid://ckx3bfht1caww" path="res://debug/debug.gd" id="1_6y12j"]
+[ext_resource type="Script" uid="uid://ckx3bfht1caww" path="res://debug/debug.gd" id="1_mf4gm"]
 
 [node name="DebugUI" type="Node" unique_id=989944291]
 
@@ -16,18 +16,20 @@ theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 
 [node name="debug text" type="Label" parent="canvas layer/MarginContainer" unique_id=375816776]
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 12
 text = "PLACEHOLDER"
-script = ExtResource("1_6y12j")
+script = ExtResource("1_mf4gm")
 
 [node name="controls" type="Label" parent="canvas layer/MarginContainer/debug text" unique_id=1479493948]
+texture_filter = 1
 layout_mode = 0
-offset_top = 160.0
-offset_right = 111.0
-offset_bottom = 217.0
+offset_top = 475.0
+offset_right = 119.0
+offset_bottom = 532.0
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 12
 text = "BOUTONS: RMB / RB

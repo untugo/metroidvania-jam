@@ -46,5 +46,17 @@ position = Vector2(63.5, 26)
 shape = SubResource("RectangleShape2D_i6s0i")
 debug_color = Color(0.7, 0.7, 0.7, 0)
 
+<<<<<<< HEAD:scenes/world.tscn127684396157.tmp
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=64145211]
+position = Vector2(224, 92)
+shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(0.7, 0.7, 0.7, 0)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1938990271]
+position = Vector2(384, 172)
+shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(0.7, 0.7, 0.7, 0)
+=======
 [node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("5_71j4m")]
 position = Vector2(-356, 555)
+>>>>>>> main:scenes/world.tscn

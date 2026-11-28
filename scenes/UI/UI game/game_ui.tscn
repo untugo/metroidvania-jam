@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://6yd8lt31i26i"]
+
+[ext_resource type="Script" uid="uid://dtf5qkcch4lin" path="res://scenes/UI/UI game/game_ui.gd" id="1_phrg1"]
+[ext_resource type="Texture2D" uid="uid://ccv5ghv0aajtu" path="res://assets/textures/ring.png" id="2_ysg4t"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=1943771930]
+script = ExtResource("1_phrg1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=581745962]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=602443388]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 150
+
+[node name="claimed_ability_hint" type="Node2D" parent="MarginContainer" unique_id=104745189]
+
+[node name="Container" type="CenterContainer" parent="MarginContainer/claimed_ability_hint" unique_id=401947240]
+offset_left = 791.0
+offset_top = 740.0
+offset_right = 791.0
+offset_bottom = 740.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Sprite" type="Sprite2D" parent="MarginContainer/claimed_ability_hint/Container" unique_id=857869854]
+texture_filter = 1
+position = Vector2(0, -350)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ysg4t")
+
+[node name="ability name" type="Label" parent="MarginContainer/claimed_ability_hint" unique_id=1348846361]
+offset_left = 488.0
+offset_top = 500.0
+offset_right = 1088.0
+offset_bottom = 575.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "placeholder name"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="ability descryption" type="Label" parent="MarginContainer/claimed_ability_hint" unique_id=1806094568]
+offset_left = 488.0
+offset_top = 575.0
+offset_right = 1088.0
+offset_bottom = 650.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "placeholder descryption"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close ui hint" type="Label" parent="MarginContainer/claimed_ability_hint" unique_id=869675318]
+offset_left = 488.0
+offset_top = 740.0
+offset_right = 1088.0
+offset_bottom = 815.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "press  f  to continue"
+horizontal_alignment = 1
+vertical_alignment = 1

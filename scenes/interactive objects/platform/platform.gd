@@ -1,7 +1,5 @@
 extends Pickable
 
-
-
 #0.003 platform is not floor
 #0.005 platform is floor
 

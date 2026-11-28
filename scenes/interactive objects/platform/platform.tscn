@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0gd3dcg2h2cd"]
 
 [ext_resource type="Texture2D" uid="uid://b7n2gxcd8rxmu" path="res://assets/textures/icon.svg" id="1_g2tbl"]
-[ext_resource type="Script" uid="uid://dymrx8lffif2f" path="res://scripts/object scripts/platform.gd" id="1_gf13d"]
+[ext_resource type="Script" uid="uid://dymrx8lffif2f" path="res://scenes/interactive objects/platform/platform.gd" id="1_gf13d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6s0i"]
 size = Vector2(126, 20)
@@ -27,3 +27,4 @@ texture = ExtResource("1_g2tbl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1464846201]
 shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(1, 1, 1, 0)

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cbjrpgy1q8la"]
+
+[ext_resource type="PackedScene" uid="uid://brkul1mkqnthx" path="res://scenes/UI/UI world/world_ui.tscn" id="1_dwbse"]
+[ext_resource type="PackedScene" uid="uid://br5r2ckil35is" path="res://player.tscn" id="2_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://bprfbx5e0jkk7" path="res://scenes/interactive objects/ring anchor/ring_anchor.tscn" id="3_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://coy6x8uc2rt8k" path="res://scenes/abilitiy objects/ring/ring.tscn" id="4_ioo17"]
+[ext_resource type="PackedScene" uid="uid://c0gd3dcg2h2cd" path="res://scenes/interactive objects/platform/platform.tscn" id="5_wse8f"]
+[ext_resource type="PackedScene" uid="uid://clttuykd7wd0h" path="res://scenes/interactive objects/lost item/lost_item.tscn" id="6_ic0uy"]
+[ext_resource type="Resource" uid="uid://dqrmn53rsdke6" path="res://resources/abilitiies/ring_ability.tres" id="7_pkg7o"]
+[ext_resource type="Resource" uid="uid://cwf441fnliy3" path="res://resources/abilitiies/empty_ability.tres" id="8_gbfbk"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1gpb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6s0i"]
+size = Vector2(193, 204)
+
+[node name="World" type="Node2D" unique_id=554663743]
+position = Vector2(8, 8)
+
+[node name="WorldUI" parent="." unique_id=1752131884 instance=ExtResource("1_dwbse")]
+position = Vector2(1576, 508)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1414038720]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1795238462]
+position = Vector2(566, 633)
+shape = SubResource("WorldBoundaryShape2D_b1gpb")
+
+[node name="Player" parent="." unique_id=493283035 instance=ExtResource("2_pkg7o")]
+position = Vector2(568, 584)
+
+[node name="Anchor" parent="." unique_id=1321797534 instance=ExtResource("3_gbfbk")]
+position = Vector2(264, 320)
+
+[node name="Anchor2" parent="." unique_id=1260430380 instance=ExtResource("3_gbfbk")]
+position = Vector2(889, 320)
+
+[node name="Ring" parent="." unique_id=1469407233 instance=ExtResource("4_ioo17")]
+position = Vector2(376, 600)
+
+[node name="Ring2" parent="." unique_id=1805167021 instance=ExtResource("4_ioo17")]
+position = Vector2(2112, 400)
+
+[node name="platform" parent="." unique_id=18895558 instance=ExtResource("5_wse8f")]
+position = Vector2(1472, 576)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1420194494]
+position = Vector2(1576, 508)
+collision_mask = 63
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1017191963]
+position = Vector2(79.5, 26)
+shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(0.7, 0.7, 0.7, 0)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=64145211]
+position = Vector2(272, 68)
+shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(0.7, 0.7, 0.7, 0)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1938990271]
+position = Vector2(720, 68)
+shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(0.7, 0.7, 0.7, 0)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=983197093]
+position = Vector2(912, 132)
+shape = SubResource("RectangleShape2D_i6s0i")
+debug_color = Color(0.7, 0.7, 0.7, 0)
+
+[node name="Lost Item" parent="." unique_id=901195140 instance=ExtResource("6_ic0uy")]
+position = Vector2(760, 633)
+ability_resource = ExtResource("7_pkg7o")
+is_ability = true
+
+[node name="Lost Item2" parent="." unique_id=1934158250 instance=ExtResource("6_ic0uy")]
+position = Vector2(1712, 432)
+ability_resource = ExtResource("8_gbfbk")

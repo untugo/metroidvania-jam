@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dkoa5p2fxrarr"]
+
+[ext_resource type="Script" uid="uid://t62csqd3b52f" path="res://scenes/UI/UI character/character_ui.gd" id="1_ovcp6"]
+[ext_resource type="Texture2D" uid="uid://ccv5ghv0aajtu" path="res://assets/textures/ring.png" id="2_lhe84"]
+
+[node name="CharacterUI" type="CanvasLayer" unique_id=419915950]
+script = ExtResource("1_ovcp6")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1765467308]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 35
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1254129889]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+alignment = 1
+
+[node name="socket 01" type="Sprite2D" parent="MarginContainer/HBoxContainer" unique_id=961916352]
+texture_filter = 1
+position = Vector2(-25, 0)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_lhe84")
+
+[node name="ring 01" type="Sprite2D" parent="MarginContainer/HBoxContainer/socket 01" unique_id=637120377]
+modulate = Color(0.4670847, 0.85770905, 0.5997288, 1)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_lhe84")
+
+[node name="socket 02" type="Sprite2D" parent="MarginContainer/HBoxContainer" unique_id=1036273979]
+texture_filter = 1
+position = Vector2(25, 0)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_lhe84")
+
+[node name="ring 02" type="Sprite2D" parent="MarginContainer/HBoxContainer/socket 02" unique_id=1907177]
+modulate = Color(0.4670847, 0.85770905, 0.5997288, 1)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_lhe84")
