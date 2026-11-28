@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://clttuykd7wd0h" path="res://scenes/interactive objects/lost item/lost_item.tscn" id="6_ic0uy"]
 [ext_resource type="Resource" uid="uid://dqrmn53rsdke6" path="res://resources/abilitiies/ring_ability.tres" id="7_pkg7o"]
 [ext_resource type="Resource" uid="uid://cwf441fnliy3" path="res://resources/abilitiies/empty_ability.tres" id="8_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://do1ryyu8dflta" path="res://scenes/enemy.tscn" id="9_ioo17"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1gpb"]
 
@@ -76,3 +77,6 @@ is_ability = true
 [node name="Lost Item2" parent="." unique_id=1934158250 instance=ExtResource("6_ic0uy")]
 position = Vector2(1712, 432)
 ability_resource = ExtResource("8_gbfbk")
+
+[node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("9_ioo17")]
+position = Vector2(189, 521)
