@@ -20,8 +20,9 @@ var previous_held_object: Pickable = null
 var collider_parent: Node2D
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if is_aiming and aim_pivot: aim_pivot.look_at(get_global_mouse_position())
+	if is_aiming and aim_pivot: Engine.time_scale = 0.07
 	update_target()
 
 
