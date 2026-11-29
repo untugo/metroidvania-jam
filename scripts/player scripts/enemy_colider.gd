@@ -12,19 +12,20 @@ var max_health: int = 25
 
 
 func _ready() -> void:
-	clamp(health, 0, max_health)
+	
 	GLOBAL_SIGNALS.player_took_damage.connect(take_damage)
 	GLOBAL_SIGNALS.player_died.connect(trigger_death)
 	#we'll use this in our game manager to restart the level, no idea how exactly that'll work tho
 
 
 func take_damage(damage_value):
-	health -= damage_value
+	health = clamp(health - damage_value, 0, max_health)
 	if health <= 0: GLOBAL_SIGNALS.emit_signal("player_died")
 
 
 func trigger_death():
 	print("i mean you're kinda dead but i'll make you invisible for now")
+	GLOBAL_SIGNALS.player_died.disconnect(trigger_death)
 	player.visible = false
 
 
