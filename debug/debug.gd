@@ -14,6 +14,8 @@ func _process(delta: float) -> void:
 	debug.text = (
 	str("FPS: ", Engine.get_frames_per_second()) + "\n" +
 	"\n" +
+	"player health: " + str(hurtbox.health) + "\n" +
+	"\n" +
 	str("velocity X: " + "%d" % abs(body.velocity.x)) + "\n" +
 	str("velocity Y: " + "%d" % abs(body.velocity.y)) + "\n" +
 	"\n" +
@@ -28,11 +30,9 @@ func _process(delta: float) -> void:
 	"2: PRE-IMPACT" + "\n" +
 	"3: POST-IMPACT" + "\n" +
 	"4: IMPACT" + "\n" +
-	
-	"poket rings: " + str(ring_manager.pocket_rings) + "\n" +
-	"world rings: " + str(ring_manager.world_rings) + "\n" +
 	"\n" +
-	"player health: " + str(hurtbox.health)
+	"poket rings: " + str(ring_manager.pocket_rings) + "\n" +
+	"world rings: " + str(ring_manager.world_rings)
 	
 	
 	
