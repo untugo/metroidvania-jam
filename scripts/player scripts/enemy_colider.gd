@@ -1,36 +1,33 @@
+class_name Hurtbox
 extends Node2D
 
 @onready var player = self.get_parent()
 @onready var velocity: Vector2 = player.velocity
 
+
+#I'd separate logic further but we can keep this here for the sake of the Jam
 var damage: int = 0
 var health: int = 3
-var dead: float = false
+var max_health: int = 25
 
-# this is a dictionary of tiers. the first number shows the damage, the second one shows the invenurability.
-var tiers: Dictionary = {"one": [0, false], "two": [0, false], "three": [1, false], "four": [2, true], "five": [3, true]}
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	clamp(health, 0, max_health)
+	GLOBAL_SIGNALS.player_took_damage.connect(take_damage)
+	GLOBAL_SIGNALS.player_died.connect(trigger_death)
+	#we'll use this in our game manager to restart the level, no idea how exactly that'll work tho
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	update_velocity()
-	
-	if not dead:		
-		if health <= 0:
-			print("i mean you're kinda dead but i'll make you invisible for now")
-			player.visible = false
-			dead = true
+func take_damage(damage_value):
+	health -= damage_value
+	if health <= 0: GLOBAL_SIGNALS.emit_signal("player_died")
 
 
-func update_velocity():
-	velocity = player.velocity
+func trigger_death():
+	print("i mean you're kinda dead but i'll make you invisible for now")
+	player.visible = false
 
 
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("enemies"):
-		print("aw i got damaged")
-		health -= 1
+#I keep it in case u want this implementation back, but otherwise we can remove it
+#func _on_area_2d_area_entered(area: Area2D) -> void:
+	#if area.is_in_group("enemies"): health -= 1

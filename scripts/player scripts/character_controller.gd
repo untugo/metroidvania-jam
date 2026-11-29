@@ -1,7 +1,7 @@
 class_name MovementComponent
 extends Node
 
-@export var body: CharacterBody2D
+@onready var body = self.get_parent()
 
 var direction: float
 var velocity: Vector2

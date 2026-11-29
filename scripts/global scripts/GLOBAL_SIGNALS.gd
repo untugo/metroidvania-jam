@@ -5,3 +5,5 @@ signal ring_hit_anchor
 
 #global events signals
 signal ability_unlocked(ability_ID: StringName, ability_type: int, item_resource: AbilityResource)
+signal player_took_damage(damage_value: int)
+signal player_died

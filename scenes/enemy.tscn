@@ -6,17 +6,22 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
 size = Vector2(158, 158)
 
-[node name="Area2D" type="Area2D" unique_id=1049215751 groups=["enemies"]]
-collision_layer = 4
-collision_mask = 2
+[node name="Enemy" type="Node2D" unique_id=1281873375 groups=["enemies"]]
 script = ExtResource("1_md0e3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1029725187]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1824199727]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Hitbox" unique_id=1029725187]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_md0e3")
+debug_color = Color(1, 0, 0.016666412, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1486681985]
+[node name="Sprite2D" type="Sprite2D" parent="Hitbox" unique_id=1486681985]
+modulate = Color(1, 1, 1, 0.38431373)
 scale = Vector2(0.240625, 0.240625)
 texture = ExtResource("1_7p1mj")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

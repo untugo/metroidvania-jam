@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dkoa5p2fxrarr" path="res://scenes/UI/UI character/character_ui.tscn" id="7_fjrip"]
 [ext_resource type="Script" uid="uid://b7qrtf8yav00o" path="res://scripts/player scripts/ring_manager.gd" id="7_ur7pv"]
 [ext_resource type="Script" uid="uid://dhk0oicx1dwl0" path="res://scripts/player scripts/ability_manager.gd" id="7_y4r1p"]
+[ext_resource type="Script" uid="uid://clvxwxdnqv06j" path="res://speed_guage.gd" id="10_urp6f"]
 [ext_resource type="PackedScene" uid="uid://6yd8lt31i26i" path="res://scenes/UI/UI game/game_ui.tscn" id="11_nvl01"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
@@ -20,7 +21,7 @@ size = Vector2(44, 44)
 radius = 128.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1gpb"]
-size = Vector2(37, 45)
+size = Vector2(48, 48)
 
 [node name="Player" type="CharacterBody2D" unique_id=493283035]
 collision_layer = 2
@@ -89,20 +90,19 @@ debug_color = Color(13.50434, 13.50434, 13.50434, 0)
 
 [node name="hand socket" type="Marker2D" parent="Hand" unique_id=1901988939]
 
-[node name="EnemyColider" type="Node2D" parent="." unique_id=1717887580]
+[node name="Hurtbox" type="Node2D" parent="." unique_id=1717887580]
 script = ExtResource("5_ivps1")
 
-[node name="Area2D" type="Area2D" parent="EnemyColider" unique_id=641751284]
+[node name="Area" type="Area2D" parent="Hurtbox" unique_id=641751284]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyColider/Area2D" unique_id=2012297505]
-position = Vector2(-0.5, -0.5)
+[node name="Collision" type="CollisionShape2D" parent="Hurtbox/Area" unique_id=2012297505]
 shape = SubResource("RectangleShape2D_b1gpb")
+debug_color = Color(0.99, 0, 0.016499748, 0)
 
-[node name="Movement Component" type="Node" parent="." unique_id=792971925 node_paths=PackedStringArray("body")]
+[node name="Movement Component" type="Node" parent="." unique_id=792971925]
 script = ExtResource("4_dqkch")
-body = NodePath("..")
 
 [node name="Camera Component" type="Node" parent="." unique_id=364050083 node_paths=PackedStringArray("camera", "body")]
 script = ExtResource("5_qlg0r")
@@ -115,12 +115,16 @@ script = ExtResource("7_y4r1p")
 [node name="Ring Manager" type="Node" parent="." unique_id=116460632]
 script = ExtResource("7_ur7pv")
 
+[node name="Speed Guage" type="Node" parent="." unique_id=1088610800]
+script = ExtResource("10_urp6f")
+
 [node name="DebugUI" parent="." unique_id=731995366 instance=ExtResource("2_tuyoq")]
 
-[node name="debug text" parent="DebugUI/canvas layer/MarginContainer" parent_id_path=PackedInt32Array(731995366, 1766528258) index="0" unique_id=375816776 node_paths=PackedStringArray("body", "ring_manager", "camera", "hand")]
+[node name="debug text" parent="DebugUI/canvas layer/MarginContainer" parent_id_path=PackedInt32Array(731995366, 1766528258) index="0" unique_id=375816776 node_paths=PackedStringArray("body", "ring_manager", "camera", "hurtbox", "hand")]
 body = NodePath("../../../..")
 ring_manager = NodePath("../../../../Ring Manager")
 camera = NodePath("../../../../Camera Component")
+hurtbox = NodePath("../../../../Hurtbox")
 hand = NodePath("../../../../Hand")
 
 [node name="CharacterUI" parent="." unique_id=419915950 node_paths=PackedStringArray("player") instance=ExtResource("7_fjrip")]
@@ -132,6 +136,6 @@ player = NodePath("..")
 
 [connection signal="body_entered" from="Hand/reach" to="Hand" method="_on_reach_body_entered"]
 [connection signal="body_exited" from="Hand/reach" to="Hand" method="_on_reach_body_exited"]
-[connection signal="area_entered" from="EnemyColider/Area2D" to="EnemyColider" method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Hurtbox/Area" to="Hurtbox" method="_on_area_2d_area_entered"]
 
 [editable path="DebugUI"]
