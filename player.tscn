@@ -27,15 +27,15 @@ size = Vector2(48, 48)
 collision_layer = 2
 collision_mask = 17
 floor_stop_on_slope = false
+platform_on_leave = 2
 platform_floor_layers = 4294901761
 script = ExtResource("1_smehm")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=144124934]
+[node name="Camera" type="Camera2D" parent="." unique_id=602726658]
 offset = Vector2(0, -180)
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 rotation_smoothing_enabled = true
-drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_top_margin = 0.05
 drag_bottom_margin = 0.05

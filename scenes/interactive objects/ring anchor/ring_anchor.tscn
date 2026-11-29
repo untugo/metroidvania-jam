@@ -18,6 +18,9 @@ rings = 2
 [sub_resource type="CircleShape2D" id="CircleShape2D_i6s0i"]
 radius = 48.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ree5"]
+radius = 512.5622
+
 [node name="Ring Anchor" type="Node2D" unique_id=1321797534]
 script = ExtResource("1_v56c4")
 
@@ -87,5 +90,16 @@ collision_mask = 32
 shape = SubResource("CircleShape2D_i6s0i")
 debug_color = Color(1, 1, 1, 0)
 
+[node name="Anchor Proximity Area" type="Area2D" parent="." unique_id=224475684]
+collision_mask = 2
+
+[node name="collision" type="CollisionShape2D" parent="Anchor Proximity Area" unique_id=674162756]
+shape = SubResource("CircleShape2D_0ree5")
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
 [connection signal="body_entered" from="Anchor Area" to="." method="_on_anchor_area_body_entered"]
 [connection signal="body_exited" from="Anchor Area" to="." method="_on_anchor_area_body_exited"]
+[connection signal="body_entered" from="Anchor Proximity Area" to="." method="_on_anchor_proximity_area_body_entered"]
+[connection signal="body_entered" from="Anchor Proximity Area" to="." method="_on_anchor_area_body_entered"]
+[connection signal="body_exited" from="Anchor Proximity Area" to="." method="_on_anchor_proximity_area_body_exited"]
+[connection signal="body_exited" from="Anchor Proximity Area" to="." method="_on_anchor_area_body_exited"]

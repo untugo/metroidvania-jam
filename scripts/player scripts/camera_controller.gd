@@ -1,6 +1,7 @@
 class_name CameraComponent
 extends Node
 
+var world: Node
 @export var camera: Camera2D
 @export var body: CharacterBody2D
 
@@ -45,13 +46,23 @@ var current_shake_roll: float = 0.0
 
 
 func _ready() -> void:
+	world = get_viewport().get_tree().current_scene
+	call_deferred("reparent_camera")
+	
 	camera.zoom = base_zoom
 	target_zoom = base_zoom
 	idle_timer = idle_timer_time
 	reset_zoom_timer = reset_zoom_time
 	update_zoom_timer = update_zoom_time
-	GLOBAL_SIGNALS.ring_hit_anchor.connect(on_ring_hit_anchor)
+	camera.global_position = body.global_position
 	
+	GLOBAL_SIGNALS.ring_hit_anchor.connect(on_ring_hit_anchor)
+
+
+func reparent_camera():
+	camera.reparent(world, true)
+	camera.global_position = body.global_position
+
 
 func _process(delta: float) -> void:
 	if !body: return
@@ -116,6 +127,8 @@ func update_movement_state(delta: float):
 
 
 func update_camera(delta: float):
+	camera.global_position.x = lerp(camera.global_position.x, body.global_position.x, 4 * delta)
+	camera.global_position.y = lerp(camera.global_position.y, body.global_position.y, 12 * delta)
 	camera.zoom = camera.zoom.lerp(target_zoom, delta * lerp_speed)
 	camera.offset = base_offset + current_shake_offset
 	camera.rotation = current_shake_roll
@@ -132,6 +145,7 @@ func impact(force: float = -0.013, duration: float = 0.15):
 	target_zoom = impact_base_zoom + impact_zoom_ofset
 	impact_timer = duration
 	set_state(STATES.IMPACT)
+	add_shake_intensity(0.03)
 
 
 func post_impact(duration: float = 1.25):
@@ -140,6 +154,7 @@ func post_impact(duration: float = 1.25):
 	set_state(STATES.POST_IMPACT)
 
 
+#...no one will ever know...
 func on_ring_hit_anchor():
 	add_shake_intensity(0.1)
 
@@ -158,6 +173,8 @@ func apply_shake(delta: float) -> void:
 	else:
 		current_shake_offset = Vector2.ZERO
 		current_shake_roll = 0.0
+
+
 
 
 #func update_ring_camera(delta):

@@ -2,15 +2,9 @@ class_name Ring
 extends Pickable
 
 
-func _ready() -> void:
-	gravity_scale = 2.0
-	linear_damp = 2.0
-	freeze = false
-
-
 func _process(delta: float) -> void:
 	update_position(current_holder, delta)
-
+	
 
 func set_state(new_state: STATES):
 	if state == new_state: return
@@ -20,6 +14,7 @@ func set_state(new_state: STATES):
 
 
 func pick_up(holder):
+	if !landed.is_connected(trigger_ground_impact): landed.connect(trigger_ground_impact)
 	set_state(STATES.HELD)
 	object.freeze = true
 	#object.visible = disabled for debuging
@@ -29,7 +24,7 @@ func pick_up(holder):
 	gravity_scale = 2.0
 	linear_damp = 2.0
 	visible = false
-	GLOBAL_SIGNALS.ring_hit_anchor.emit()
+	#sorry the base sctipt isn't thought out and I'm exhausted
 
 
 func update_position(current_holder, delta):
@@ -57,7 +52,9 @@ func unlock():
 		linear_damp = 2.0
 		current_anchor = null
 		freeze = false
-		GLOBAL_SIGNALS.ring_hit_anchor.emit()
+		linear_velocity.y -= 400
+		linear_velocity.x += randf_range(-100, +100)
+
 
 #not sure how this could work yet
 func recall():
@@ -69,17 +66,4 @@ func can_dash() -> bool:
 
 
 func drop():
-	GLOBAL_SIGNALS.ring_hit_anchor.emit()
-
-
-#func get_dash_target() -> Vector2:
-	#if current_anchor:
-		#return current_anchor.global_position
-	#return global_position
-
-
-#func _on_radius_area_body_entered(body: CharacterBody2D) -> void:
-	#pass
-
-#func _on_radius_area_body_exited(body: CharacterBody2D) -> void:
-	#pass
+	pass

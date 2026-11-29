@@ -34,7 +34,7 @@ func _on_anchor_area_body_entered(body: Ring) -> void:
 		left.position += Vector2(8, 0)
 		right.position -= Vector2(8, 0)
 
-func _on_anchor_area_body_exited(body: Node2D) -> void:
+func _on_anchor_area_body_exited(body: Ring) -> void:
 		can_lock = false
 		locked_rings -= 1
 
@@ -42,3 +42,10 @@ func _on_anchor_area_body_exited(body: Node2D) -> void:
 			locked_ring = null
 			left.position -= Vector2(8, 0)
 			right.position += Vector2(8, 0)
+
+
+func _on_anchor_proximity_area_body_entered(body: Player) -> void:
+	body.movement_component.dash_target = self
+
+func _on_anchor_proximity_area_body_exited(body: Player) -> void:
+	body.movement_component.dash_target = null

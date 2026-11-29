@@ -3,13 +3,22 @@
 [ext_resource type="Texture2D" uid="uid://b7n2gxcd8rxmu" path="res://assets/textures/icon.svg" id="1_g2tbl"]
 [ext_resource type="Script" uid="uid://dymrx8lffif2f" path="res://scenes/interactive objects/platform/platform.gd" id="1_gf13d"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_urp6f"]
+rough = true
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6s0i"]
 size = Vector2(126, 20)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_p62nm"]
+radius = 144.0
+
 [node name="Platform" type="RigidBody2D" unique_id=18895558]
 collision_layer = 25
-mass = 0.005
+mass = 0.3
+physics_material_override = SubResource("PhysicsMaterial_urp6f")
+inertia = 1000.0
 script = ExtResource("1_gf13d")
+apply_torque_on_throw = true
 
 [node name="Label" type="Label" parent="." unique_id=1176007639]
 visible = false
@@ -28,3 +37,12 @@ texture = ExtResource("1_g2tbl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1464846201]
 shape = SubResource("RectangleShape2D_i6s0i")
 debug_color = Color(1, 1, 1, 0)
+
+[node name="Pickable Area" type="Area2D" parent="." unique_id=1362203110]
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Pickable Area" unique_id=1527197300]
+shape = SubResource("CircleShape2D_p62nm")
+debug_color = Color(1, 1, 1, 0)
+
+[connection signal="body_exited" from="Pickable Area" to="." method="_on_pickable_area_body_exited"]

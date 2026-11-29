@@ -6,13 +6,46 @@ extends Pickable
 #we could make the platform break to avoid players abusing it
 #it respwans shortly after tho
 
+var dropp_check_timer: float
+var drop_check_time: float = 0.2
 
-func _ready() -> void:
-	apply_torque_on_throw = false
+
+func _physics_process(delta: float) -> void:
+	if state == STATES.THROWN and linear_velocity.length() < 10.0: dropp_check_timer -= delta
+	else: dropp_check_timer = drop_check_time
+	
+	if dropp_check_timer <= 0.0: 
+		pick_up_locked = false
+		set_state(STATES.DROPPED)
+		set_physics_process(false)
 
 
 func pick_up(holder):
-	state = STATES.HELD
-	object.angular_velocity = 0.0
-	object.linear_velocity = Vector2.ZERO
-	current_holder = holder
+	if !pick_up_locked:
+		if !landed.is_connected(trigger_ground_impact): landed.connect(trigger_ground_impact)
+		state = STATES.HELD
+		object.freeze = true
+		object.angular_velocity = 0.0
+		object.linear_velocity = Vector2.ZERO
+		set_physics_process(false)
+
+
+func throw(direction: Vector2, power: float):
+	if state == STATES.HELD or state == STATES.DROPPED:
+		pick_up_locked = true
+		dropp_check_timer = drop_check_time
+		visible = true
+		current_holder = null #there has to be a better way to do this
+		set_state(STATES.THROWN)
+		freeze = false
+		
+		linear_velocity = Vector2.ZERO
+		angular_velocity = 0.0
+
+		apply_central_impulse(direction.normalized() * power)
+		if apply_torque_on_throw: apply_torque_impulse(randf_range(-200, 200))
+		set_physics_process(true)
+
+
+func _on_pickable_area_body_exited(body: Player) -> void:
+	if state == STATES.HELD: body.hand.drop_held_object()

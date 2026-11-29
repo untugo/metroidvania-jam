@@ -44,10 +44,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("ACTION_02") and is_aiming:
 		try_throw()
 
+	#I think I could've done this on the anchor itself...
 	if event.is_action_pressed("ACTION_03") and not event.is_echo():
 		if ring_manager.world_rings.is_empty(): return
 		var ring: Ring = ring_manager.world_rings.get(0)
-		if ring: 
+		if ring and ring.state != ring.STATES.THROWN: 
 			ring.unlock()
 			ring_manager.world_rings.pop_front()
 		else: confusion()
@@ -57,8 +58,8 @@ func start_aiming():
 	is_aiming = true
 	if aim_pivot: aim_pivot.visible = true
 	Engine.time_scale = 0.07
-	if movement_component.on_floor:
-		movement_component.add_impulse(Vector2(0.0, -300.0))
+	#if movement_component.on_floor:
+		#movement_component.add_impulse(Vector2(0.0, -300.0)) meh...
 	#a signal based approach might be better for modularity
 	camera.pre_impact()
 
@@ -95,16 +96,32 @@ func confusion():
 
 func try_pick():
 	for object: Pickable in proximity_objects:
-		if object.state != object.STATES.HELD: pick_up(object)
-		return
+		if object == held_object or object.state == object.STATES.HELD:
+			continue
+		
+		pick_up(object); return
 
 
 func pick_up(object: Pickable):
-	if !object is Ring: held_object = object
-	
-	if object is Ring: 
+	if !object: return
+
+	if object is Ring:
 		object.pick_up(hand_socket)
 		ring_manager.register_ring(object)
+		if !held_object is Ring: drop_held_object()
+	else: 
+		object.pick_up(hand_socket)
+
+	if object.state == object.STATES.HELD: held_object = object
+
+
+func drop_held_object():
+	if !held_object: return
+	held_object.set_state(held_object.STATES.DROPPED)
+	held_object.current_holder = null
+	held_object.freeze = false
+	held_object.visible = true
+	held_object = null
 
 
 func try_throw():
@@ -117,8 +134,7 @@ func equip_ring_from_inventory():
 	var ring: Ring = ring_manager.get_available_ring()
 
 	if !ring or held_object: 
-		confusion()
-		return
+		confusion(); return
 
 	held_object = ring
 	held_object.state = held_object.STATES.HELD
@@ -126,30 +142,31 @@ func equip_ring_from_inventory():
 
 
 func throw_held_object():
-	if !held_object: stop_aiming()
+	if !held_object: 
+		stop_aiming(); return
 
 	throw_direction = Vector2.RIGHT.rotated(aim_pivot.global_rotation).normalized()
-	held_object.throw(throw_direction, 3.242)
+	held_object.throw(throw_direction, 300.242)
 	stop_aiming()
 
 	if held_object is Ring: 
 		ring_manager.get_last_thrown_ring(held_object)
 		ring_manager.unregister_ring(held_object)
 
-	movement_component.add_impulse(throw_direction * 130)
+	movement_component.add_impulse(Vector2(throw_direction.x, 0.0) * 130)
 	previous_held_object = held_object
 	held_object = null
 
 
 func throw_held_object_at_anchor(anchor: RingAnchor):
 	if !held_object or !anchor: return
-
+	
 	var object: Ring = held_object
 	var anchor_position: Vector2 = anchor.global_position
 	stop_aiming()
 
 	throw_direction = object.global_position.direction_to(anchor_position)
-	var throw_power: float = 4.242
+	var throw_power: float = 900.242
 
 	if !anchor.locked_ring:
 		object.gravity_scale = 0.0
@@ -159,9 +176,7 @@ func throw_held_object_at_anchor(anchor: RingAnchor):
 		movement_component.add_impulse(-throw_direction * 700)
 		ring_manager.unregister_ring(object)
 	else:
-		
-		throw_held_object()
-		return
+		throw_held_object(); return
 
 	previous_held_object = object
 	held_object = null

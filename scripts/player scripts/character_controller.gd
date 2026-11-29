@@ -1,8 +1,9 @@
 class_name MovementComponent
 extends Node
 
-@onready var body = self.get_parent()
+@onready var body: CharacterBody2D = self.get_parent()
 
+var on_floor: bool  = true
 var direction: float
 var velocity: Vector2
 var dash_target
@@ -20,21 +21,26 @@ var current_accel_rate: float
 @export var accel_rate_air: float = 900.0
 @export var accel_rate_ground: float = 2200.0
 
-#var jump_time_timer: float
-#var jump_time_timer_time: float = 2
 @export var jump_cut_factor: float = 0.35
 @onready var hand: Hand = $"../Hand"
 
 var temporal_lock_timer: float
 var temporal_lock_time: float
 
+var coyote_timer: float
+var coyote_timer_time: float = 0.20
+
+var jump_buffer_timer: float = 0.0
+var jump_buffer_time: float = 0.12
+#there's a wird glitch where jump release is ignored, doesn't break anything, skip for now
+
+var available_jumps: int
+var available_jumps_max: int = 1
 
 #controll flags
 var can_move: bool = true           #false to lock movement
 var force_stop: bool = false        #true to kill velocity
 var apply_gravity: bool = true      #false to stop apply gravity gravity
-var on_floor: bool  = true
-var previous_dash_position: Vector2
 
 
 func _physics_process(delta: float):
@@ -42,7 +48,7 @@ func _physics_process(delta: float):
 	update_temporal_lock_timer(delta)
 
 	if can_move:
-		calculate_movement()
+		calculate_movement(delta)
 		apply_movement(delta)
 
 	body.velocity = velocity
@@ -51,23 +57,30 @@ func _physics_process(delta: float):
 	velocity = body.velocity
 
 
-func calculate_movement():
+func calculate_movement(delta):
 	direction = Input.get_action_strength("MOVE_RIGHT") - Input.get_action_strength("MOVE_LEFT")
+	
+	if on_floor and velocity.y >= 0.0:
+		coyote_timer = coyote_timer_time
+		available_jumps = available_jumps_max
+	else: coyote_timer -= delta
+
+	if Input.is_action_just_pressed("JUMP"): jump_buffer_timer = jump_buffer_time
+	else: jump_buffer_timer -= delta
+	if jump_buffer_timer > 0.0 and (on_floor or coyote_timer > 0.0) and available_jumps > 0: jump()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("JUMP") and not event.is_echo():
-		jump()
+	#moved away to sync to process
+	#if event.is_action_pressed("JUMP") and not event.is_echo():
+		#jump()
 
 	if event.is_action_released("JUMP") and velocity.y < -100.0: 
 		velocity.y *= jump_cut_factor
 
-	#if event.is_action_pressed("DASH") and not event.is_echo():
-		#if !hand.previous_held_object: return
-		#if !hand.previous_held_object.locked: return
-		#if hand.previous_held_object.has_method("can_dash") and hand.previous_held_object.can_dash():
-			#dash_target = hand.previous_held_object.current_anchor
-			#try_dash()
+	if event.is_action_pressed("DASH") and not event.is_echo():
+		return
+		#try_dash()
 
 
 #add input buffer + coyote time later
@@ -79,10 +92,8 @@ func apply_movement(delta: float):
 	current_friction = friction_ground if on_floor else friction_air
 
 	if !on_floor and apply_gravity: velocity += body.get_gravity() * delta
-	
 	if direction != 0.0:
 		var alignment: float = Vector2(velocity.x, 0.0).dot(Vector2(direction, 0.0))
-		
 		if alignment < 0.0:
 			velocity.x = move_toward(velocity.x, 0.0, 9850 * delta)
 		else:
@@ -92,8 +103,11 @@ func apply_movement(delta: float):
 
 
 func jump():
-	if !on_floor: return 
-	velocity.y = jump_velocity
+	if (on_floor or coyote_timer > 0.0) and available_jumps > 0:
+		available_jumps -= 1
+		velocity.y = jump_velocity
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
 
 
 func try_dash():
@@ -111,6 +125,8 @@ func anchor_dash(anchor: RingAnchor):
 	set_control_mode(false, false, false)
 	set_velocity(Vector2.ZERO)
 	set_velocity(dash_direction * 2000)
+	if body.global_position.direction_to(anchor.global_position).length() <= 0.1:
+		finish_dash()
 
 
 #unlockable..?
@@ -142,7 +158,6 @@ func update_temporal_lock_timer(delta: float):
 		temporal_lock_timer -= delta
 		if temporal_lock_timer <= 0.0:
 			set_control_mode(true, true)
-
 
 
 func add_impulse(impulse: Vector2):
