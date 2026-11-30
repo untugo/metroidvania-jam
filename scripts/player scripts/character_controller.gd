@@ -25,6 +25,31 @@ var current_accel_rate: float
 @export var jump_cut_factor: float = 0.35
 @onready var hand: Hand = $"../Hand"
 
+# these guys are for the walljump itself
+@export var wall_jump_horizontal: float = 110.0
+@export var wall_jump_up_velocity: float = 480.0
+@export var wall_jump_decay: float = 25.42
+@export var wall_jump_min_velocity: float = 220.0
+
+# these three are for locking the movement
+@export var wall_jump_lock_time: float = 0.2
+
+var wall_jump_lock_timer: float = 0.0
+var wall_jumps_used: int = 0
+
+# good gamedesign fellas
+@export var wall_coyote_time: float = 0.15
+
+var wall_coyote_timer: float = 0.2
+var last_wall_normal: Vector2 = Vector2.ZERO
+
+# wall slide
+@export var wall_slide_speed: float = 90.0
+@export var wall_slide_max_speed: float = 300.0
+@export var wall_slide_ramp_time: float = 1.0
+
+var wall_slide_timer: float = 0.0
+
 var temporal_lock_timer: float
 var temporal_lock_time: float
 
@@ -46,9 +71,12 @@ var gravity: bool = true      #false to stop apply gravity gravity
 
 func _physics_process(delta: float):
 	if !body: return
+	
 	apply_ground_alignement(delta)
 	update_temporal_lock_timer(delta)
-
+	update_wall_coyote(delta)
+	wall_slide(delta)
+	
 	if can_move:
 		calculate_movement(delta)
 		apply_movement(delta)
@@ -79,7 +107,13 @@ func calculate_movement(delta):
 
 	if Input.is_action_just_pressed("JUMP"): jump_buffer_timer = jump_buffer_time
 	else: jump_buffer_timer -= delta
-	if jump_buffer_timer > 0.0 and (on_floor or coyote_timer > 0.0) and available_jumps > 0: jump()
+	
+	# i modified this part 
+	if jump_buffer_timer > 0.0:
+		if on_floor or coyote_timer > 0.0:
+			jump()
+		elif wall_coyote_timer > 0.0:
+			wall_jump()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -96,6 +130,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func apply_movement(delta: float):
+	
+	if wall_jump_lock_timer > 0.0:
+		wall_jump_lock_timer = max(wall_jump_lock_timer - get_physics_process_delta_time(), 0.0)
+		return
+	
 	on_floor = body.is_on_floor()
 	var target_speed: float = peak_velocity_ground if on_floor else peak_velocity_air
 	
@@ -122,6 +161,8 @@ func jump():
 		coyote_timer = 0.0
 		jump_buffer_timer = 0.0
 		jump_cut_factor = 0.35
+		wall_jumps_used = 0
+
 
 func try_dash():
 	print(dash_target)
@@ -177,3 +218,51 @@ func add_impulse(impulse: Vector2):
 
 func set_velocity(new_vel: Vector2):
 	velocity = new_vel
+	
+
+func update_wall_coyote(delta: float):
+	if body.is_on_wall() and !body.is_on_floor():
+		wall_coyote_timer = wall_coyote_time
+		last_wall_normal = body.get_wall_normal()
+	else:
+		wall_coyote_timer = max(wall_coyote_timer - delta, 0.0)
+
+
+func wall_jump():
+	if wall_coyote_timer <= 0.0:
+		return
+
+	var jump_strength = max(
+		wall_jump_up_velocity - wall_jumps_used * wall_jump_decay,
+		wall_jump_min_velocity
+	)
+
+	wall_jumps_used += 1
+
+	velocity.x = last_wall_normal.x * wall_jump_horizontal
+	velocity.y = -jump_strength
+
+	wall_jump_lock_timer = wall_jump_lock_time
+	wall_coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+	coyote_timer = 0.0
+	available_jumps = 0
+
+
+func wall_slide(delta: float):
+	
+	if body.is_on_wall() and !body.is_on_floor() and velocity.y > 0.0:
+		wall_slide_timer += delta
+		
+		#tbh im not sure what the clamp/lerp/min f thingies do, thats something the ai suggested to do the proper math
+		var progress = clampf(wall_slide_timer / wall_slide_ramp_time, 0.0, 1.0)
+
+		var target_speed = lerpf(
+			wall_slide_speed,
+			wall_slide_max_speed,
+			progress
+		)
+
+		velocity.y = minf(velocity.y, target_speed)
+	else:
+		wall_slide_timer = 0.0
