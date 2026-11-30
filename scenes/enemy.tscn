@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://csd6dixirkr2v" path="res://scripts/enemies scripts/enemy.gd" id="1_md0e3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
-size = Vector2(158, 158)
+size = Vector2(135, 135.5)
 
 [node name="Enemy" type="Node2D" unique_id=1281873375 groups=["enemies"]]
 script = ExtResource("1_md0e3")
@@ -14,7 +14,6 @@ collision_layer = 4
 collision_mask = 66
 
 [node name="Collision" type="CollisionShape2D" parent="Hitbox" unique_id=1029725187]
-position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_md0e3")
 debug_color = Color(1, 0, 0.016666412, 0)
 

@@ -29,6 +29,9 @@ position = Vector2(8, 8)
 
 [node name="Player" parent="." unique_id=493283035 instance=ExtResource("2_pkg7o")]
 position = Vector2(464, 592)
+floor_stop_on_slope = true
+floor_constant_speed = true
+floor_snap_length = 8.0
 
 [node name="WorldUI" parent="." unique_id=1752131884 instance=ExtResource("1_dwbse")]
 position = Vector2(1576, 508)

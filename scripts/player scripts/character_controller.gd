@@ -2,6 +2,7 @@ class_name MovementComponent
 extends Node
 
 @onready var body: CharacterBody2D = self.get_parent()
+@onready var ground_checker: RayCast2D = $"../Ground Checker"
 
 var on_floor: bool  = true
 var direction: float
@@ -45,6 +46,7 @@ var gravity: bool = true      #false to stop apply gravity gravity
 
 func _physics_process(delta: float):
 	if !body: return
+	apply_ground_alignement(delta)
 	update_temporal_lock_timer(delta)
 
 	if can_move:
@@ -57,6 +59,14 @@ func _physics_process(delta: float):
 	body.move_and_slide()
 	if force_stop: body.velocity = lerp(velocity, Vector2.ZERO, 4 * delta)
 	velocity = body.velocity
+
+
+func apply_ground_alignement(delta):
+	var normal = ground_checker.get_collision_normal()
+	var target_rotation = normal.angle() + PI / 2
+	print(target_rotation)
+	body.global_rotation = lerp_angle(body.global_rotation, target_rotation, 20.0 * delta)
+	if abs(target_rotation) > 1.15: body.global_rotation = lerp_angle(body.global_rotation, 0.0, 20.0 * delta)
 
 
 func calculate_movement(delta):

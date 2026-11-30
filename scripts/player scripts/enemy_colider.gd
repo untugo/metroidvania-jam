@@ -1,7 +1,7 @@
 class_name Hurtbox
 extends Node2D
 
-@onready var player = self.get_parent()
+@onready var player: Player = self.get_parent()
 @onready var velocity: Vector2 = player.velocity
 
 
@@ -9,6 +9,7 @@ extends Node2D
 var damage: int = 0
 var health: int = 3
 var max_health: int = 25
+var enemy: Node2D
 
 
 func _ready() -> void:
@@ -20,8 +21,13 @@ func _ready() -> void:
 
 func take_damage(damage_value):
 	health = clamp(health - damage_value, 0, max_health)
+	player.camera_component.add_shake_intensity(0.1)
+	player.movement_component.set_control_mode(false, false)
+	player.movement_component.set_velocity(Vector2.ZERO)
+	player.movement_component.add_impulse(Vector2(enemy.global_position - player.global_position).normalized() * -300)
+	player.movement_component.set_control_mode(true, true)
 	if health <= 0: GLOBAL_SIGNALS.emit_signal("player_died")
-
+	
 
 func trigger_death():
 	print("i mean you're kinda dead but i'll make you invisible for now")
