@@ -117,10 +117,10 @@ shape = SubResource("RectangleShape2D_n3pyu")
 debug_color = Color(1, 1, 1, 0)
 
 [node name="Anchor" parent="." unique_id=1321797534 instance=ExtResource("3_gbfbk")]
-position = Vector2(264, 320)
+position = Vector2(2320, 288)
 
 [node name="Anchor2" parent="." unique_id=1260430380 instance=ExtResource("3_gbfbk")]
-position = Vector2(-840, 320)
+position = Vector2(-1496, 336)
 
 [node name="Lost Item" parent="." unique_id=901195140 instance=ExtResource("6_ic0uy")]
 position = Vector2(760, 633)
@@ -132,7 +132,7 @@ position = Vector2(1104, 16)
 ability_resource = ExtResource("8_gbfbk")
 
 [node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("9_ioo17")]
-position = Vector2(64, 552)
+position = Vector2(-8, 312)
 
 [node name="Ring" parent="." unique_id=1469407233 instance=ExtResource("4_ioo17")]
 position = Vector2(760, 600)

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://brkul1mkqnthx"]
+
+[ext_resource type="Script" uid="uid://ctw6072p1btgh" path="res://scenes/UI/UI world/world_ui.gd" id="1_4mpj0"]
+
+[node name="WorldUI" type="Node2D" unique_id=1752131884 node_paths=PackedStringArray("focus_arrows", "focus_pivot")]
+script = ExtResource("1_4mpj0")
+focus_arrows = NodePath("focus_arrows")
+focus_pivot = NodePath("focus_arrows/focus pivot")
+
+[node name="focus_arrows" type="Node2D" parent="." unique_id=1562990069]
+
+[node name="focus pivot" type="Marker2D" parent="focus_arrows" unique_id=1861765]
+
+[node name="anchor arrows" type="Node2D" parent="focus_arrows/focus pivot" unique_id=1981956038]
+
+[node name="placeholder arrows" type="Label" parent="focus_arrows/focus pivot/anchor arrows" unique_id=696161474]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -29.0
+offset_right = 90.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.23529412, 0.88235295, 0.6431373, 1)
+theme_override_font_sizes/font_size = 42
+text = ">            <"
+metadata/_edit_use_anchors_ = true
+
+[node name="placeholder arrows2" type="Label" parent="focus_arrows/focus pivot/anchor arrows" unique_id=1721412533]
+modulate = Color(0.23529412, 0.88235295, 0.6431373, 1)
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -89.0
+offset_right = 210.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = ">            <"
+metadata/_edit_use_anchors_ = true
+
+[node name="enemy arrows" type="Node2D" parent="focus_arrows/focus pivot" unique_id=1350785367]
+
+[node name="placeholder arrows" type="Label" parent="focus_arrows/focus pivot/enemy arrows" unique_id=63089841]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -29.0
+offset_right = 90.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.88, 0.23759998, 0.23759998, 1)
+theme_override_font_sizes/font_size = 42
+text = ">            <"
+metadata/_edit_use_anchors_ = true
+
+[node name="placeholder arrows2" type="Label" parent="focus_arrows/focus pivot/enemy arrows" unique_id=1219022065]
+modulate = Color(0.8784314, 0.23921569, 0.23921569, 1)
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -89.0
+offset_right = 210.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = ">            <"
+metadata/_edit_use_anchors_ = true

@@ -28,6 +28,8 @@ func pick_up(holder):
 
 
 func update_position(current_holder, delta):
+	if !current_anchor: unlock()
+	
 	if state == STATES.LOCKED:
 		global_position = global_position.lerp(current_anchor.global_position, 25.0 * delta)
 	

@@ -21,8 +21,10 @@ var collider_parent: Node2D
 
 
 func _process(_delta: float) -> void:
-	if is_aiming and aim_pivot: aim_pivot.look_at(get_global_mouse_position())
-	if is_aiming and aim_pivot: Engine.time_scale = 0.07
+	if is_aiming and aim_pivot: 
+		aim_pivot.look_at(get_global_mouse_position())
+		Engine.time_scale = 0.07
+		if !movement_component.on_floor: camera.center_player(0.99)
 	update_target()
 
 
@@ -83,7 +85,7 @@ func update_target():
 	if targeted_object == new_target: return
 
 	targeted_object = new_target
-	if targeted_object is RingAnchor: GLOBAL_UI.focus_arrows(targeted_object)
+	if targeted_object is Targetable: GLOBAL_UI.focus_arrows(targeted_object)
 	else: GLOBAL_UI.focus_arrows(null)
 	#else: ... for other types..?
 
@@ -165,10 +167,9 @@ func throw_held_object_at_anchor(anchor: RingAnchor):
 	
 	var object: Ring = held_object
 	var anchor_position: Vector2 = anchor.global_position
-	stop_aiming()
-
-	throw_direction = object.global_position.direction_to(anchor_position)
 	var throw_power: float = 900.242
+	throw_direction = object.global_position.direction_to(anchor_position)
+	stop_aiming()
 
 	if !anchor.locked_ring:
 		object.gravity_scale = 0.0
@@ -180,8 +181,7 @@ func throw_held_object_at_anchor(anchor: RingAnchor):
 		movement_component.set_control_mode(true, true)
 		
 		ring_manager.unregister_ring(object)
-	else:
-		throw_held_object(); return
+	else: throw_held_object(); return
 
 	previous_held_object = object
 	held_object = null

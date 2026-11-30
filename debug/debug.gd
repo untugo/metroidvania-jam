@@ -30,10 +30,10 @@ func _process(delta: float) -> void:
 	"2: PRE-IMPACT" + "\n" +
 	"3: POST-IMPACT" + "\n" +
 	"4: IMPACT" + "\n" +
+	"5: CENTERING" + "\n" +
 	"\n" +
 	"poket rings: " + str(ring_manager.pocket_rings) + "\n" +
 	"world rings: " + str(ring_manager.world_rings)
-	
 	
 	
 )

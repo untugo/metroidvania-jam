@@ -5,15 +5,17 @@ var world: Node
 @export var camera: Camera2D
 @export var body: CharacterBody2D
 
-enum STATES { DEFAULT, MOVING, PRE_IMPACT, POST_IMPACT, IMPACT}
+enum STATES { DEFAULT, MOVING, PRE_IMPACT, POST_IMPACT, IMPACT, CENTERED}
 var state: STATES = STATES.DEFAULT
 
 var min_zoom: Vector2 = Vector2(1.4, 1.4)
 var max_zoom: Vector2 = Vector2(0.90, 0.90)
 var target_zoom: Vector2
 
+var centering_zoom: Vector2 = Vector2.ZERO
 var base_zoom: Vector2 = Vector2(1.1, 1.1)
 var base_offset: Vector2 = Vector2(0, -180)
+
 
 var movement_zoom: Vector2
 var impact_base_zoom: Vector2= Vector2.ZERO
@@ -44,6 +46,8 @@ var max_shake_roll: float = 0.1
 var current_shake_offset: Vector2 = Vector2.ZERO
 var current_shake_roll: float = 0.0
 
+var lock_updates: bool = false
+
 
 func _ready() -> void:
 	world = get_viewport().get_tree().current_scene
@@ -68,6 +72,7 @@ func _process(delta: float) -> void:
 	if !body: return
 
 	apply_shake(delta)
+	#if !lock_updates:
 	update_state(delta)
 	update_movement_state(delta)
 	update_camera(delta)
@@ -96,6 +101,10 @@ func set_state(new_state: STATES):
 			target_zoom = base_zoom
 			lerp_speed = 8
 
+		STATES.CENTERED:
+			target_zoom = centering_zoom
+			lerp_speed = 50
+
 
 func update_state(delta: float):
 	if state == STATES.IMPACT:
@@ -121,16 +130,26 @@ func update_movement_state(delta: float):
 		reset_zoom_timer -= 1 * delta
 		if reset_zoom_timer <= 0.0: set_state(STATES.DEFAULT)
 
-	if body.velocity.y >= 420.0:
-		base_offset.y = lerp(base_offset.y, 620.0, 1 * delta)
-	else: base_offset.y = lerp(base_offset.y, -180.0, 4 * delta)
+	if body.velocity.y >= 500.0:
+		base_offset.y = lerp(base_offset.y, 620.0, 0.9 * delta)
+	else: base_offset.y = lerp(base_offset.y, -180.0, 1.6 * delta)
 
 
 func update_camera(delta: float):
-	camera.global_position.x = lerp(camera.global_position.x, body.global_position.x, 4 * delta)
-	camera.global_position.y = lerp(camera.global_position.y, body.global_position.y, 12 * delta)
-	camera.zoom = camera.zoom.lerp(target_zoom, delta * lerp_speed)
+	if state == STATES.CENTERED:
+		camera.global_position.x = lerp(camera.global_position.x, body.global_position.x, lerp_speed * delta)
+		base_offset = base_offset.lerp(Vector2.ZERO, lerp_speed * delta)
+		camera.offset = base_offset + current_shake_offset
+		camera.zoom = camera.zoom.lerp(target_zoom, delta * lerp_speed)
+		camera.rotation = current_shake_roll
+		
+		if camera.global_position.distance_to(body.global_position) <= 2.0 and base_offset.length() <= 2.0: release_centering()
+		return
+
+	camera.global_position.x = lerp(camera.global_position.x, body.global_position.x, 4.0 * delta)
+	camera.global_position.y = lerp(camera.global_position.y, body.global_position.y, 12.0 * delta)
 	camera.offset = base_offset + current_shake_offset
+	camera.zoom = camera.zoom.lerp(target_zoom, delta * lerp_speed)
 	camera.rotation = current_shake_roll
 
 
@@ -175,6 +194,23 @@ func apply_shake(delta: float) -> void:
 		current_shake_roll = 0.0
 
 
+func lock_camera_updates(lock: bool = true):
+	lock_updates = lock
+
+
+func center_player(zoom: float):
+	centering_zoom = Vector2(zoom, zoom)
+	set_state(STATES.CENTERED)
+
+
+func release_centering():
+	set_state(STATES.DEFAULT)
+
+
+func move_camera_to_marker(delta: float, target: Marker2D, zoom: float):
+	var target_zoom = Vector2(zoom, zoom)
+	camera.global_position = lerp(camera.global_position, target.global_position, 25 * delta)
+	camera.zoom = lerp(camera.zoom, target_zoom, 10 * delta)
 
 
 #func update_ring_camera(delta):

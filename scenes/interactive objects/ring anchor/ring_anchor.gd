@@ -1,5 +1,5 @@
 class_name RingAnchor
-extends Node2D
+extends Targetable
 
 @export var anchor_locked: bool = false
 @onready var ring_anchor: RingAnchor = $"."

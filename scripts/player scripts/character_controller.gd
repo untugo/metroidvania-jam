@@ -64,9 +64,9 @@ func _physics_process(delta: float):
 func apply_ground_alignement(delta):
 	var normal = ground_checker.get_collision_normal()
 	var target_rotation = normal.angle() + PI / 2
-	print(target_rotation)
 	body.global_rotation = lerp_angle(body.global_rotation, target_rotation, 20.0 * delta)
 	if abs(target_rotation) > 1.15: body.global_rotation = lerp_angle(body.global_rotation, 0.0, 20.0 * delta)
+	if !on_floor: body.rotation = 0.0
 
 
 func calculate_movement(delta):
@@ -163,7 +163,6 @@ func temporal_lock(duration: float):
 	set_control_mode(false, false)
 	temporal_lock_time = duration
 	temporal_lock_timer = temporal_lock_time
-	velocity = Vector2.ZERO
 
 
 func update_temporal_lock_timer(delta: float):
