@@ -56,6 +56,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func start_aiming():
+	ray_cast.enabled = true
 	is_aiming = true
 	if aim_pivot: aim_pivot.visible = true
 	Engine.time_scale = 0.07
@@ -173,8 +174,11 @@ func throw_held_object_at_anchor(anchor: RingAnchor):
 		object.gravity_scale = 0.0
 		object.linear_damp = 0.0
 		object.throw(throw_direction, throw_power)
-		movement_component.temporal_lock(0.2)
+		movement_component.set_control_mode(false, false)
+		movement_component.set_velocity(Vector2.ZERO)
 		movement_component.add_impulse(-throw_direction * 700)
+		movement_component.set_control_mode(true, true)
+		
 		ring_manager.unregister_ring(object)
 	else:
 		throw_held_object(); return

@@ -32,6 +32,9 @@ platform_on_leave = 2
 platform_floor_layers = 4294901761
 script = ExtResource("1_smehm")
 
+[node name="Ground Checker" type="RayCast2D" parent="." unique_id=1212273358]
+target_position = Vector2(0, 100)
+
 [node name="Camera" type="Camera2D" parent="." unique_id=602726658]
 offset = Vector2(0, -180)
 position_smoothing_enabled = true
@@ -71,13 +74,20 @@ collision_mask = 40
 collide_with_areas = true
 collide_with_bodies = false
 
-[node name="Bow" type="Node2D" parent="." unique_id=1525127130 node_paths=PackedStringArray("camera")]
+[node name="Bow" type="Node2D" parent="." unique_id=1525127130]
 script = ExtResource("4_bwjto")
-camera = NodePath("../Camera Component")
 
-[node name="RayCast2D" type="RayCast2D" parent="Bow" unique_id=416053376]
+[node name="aim pivot" type="Node2D" parent="Bow" unique_id=458852701]
+
+[node name="Arrow" type="Sprite2D" parent="Bow/aim pivot" unique_id=190842364]
 visible = false
-target_position = Vector2(0, 610)
+position = Vector2(-112, 1.3642428e-12)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_qhqgy")
+
+[node name="RayCast" type="RayCast2D" parent="Bow/aim pivot" unique_id=416053376]
+visible = false
+target_position = Vector2(610, 0)
 collision_mask = 4
 collide_with_areas = true
 

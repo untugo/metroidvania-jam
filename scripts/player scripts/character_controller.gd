@@ -40,7 +40,7 @@ var available_jumps_max: int = 1
 #controll flags
 var can_move: bool = true           #false to lock movement
 var force_stop: bool = false        #true to kill velocity
-var apply_gravity: bool = true      #false to stop apply gravity gravity
+var gravity: bool = true      #false to stop apply gravity gravity
 
 
 func _physics_process(delta: float):
@@ -50,6 +50,8 @@ func _physics_process(delta: float):
 	if can_move:
 		calculate_movement(delta)
 		apply_movement(delta)
+	if gravity:
+		if !on_floor: velocity += body.get_gravity() * delta
 
 	body.velocity = velocity
 	body.move_and_slide()
@@ -83,15 +85,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		#try_dash()
 
 
-#add input buffer + coyote time later
 func apply_movement(delta: float):
 	on_floor = body.is_on_floor()
 	var target_speed: float = peak_velocity_ground if on_floor else peak_velocity_air
 	
 	current_accel_rate = accel_rate_ground if on_floor else accel_rate_air
 	current_friction = friction_ground if on_floor else friction_air
-
-	if !on_floor and apply_gravity: velocity += body.get_gravity() * delta
 	if direction != 0.0:
 		var alignment: float = Vector2(velocity.x, 0.0).dot(Vector2(direction, 0.0))
 		if alignment < 0.0:
@@ -102,13 +101,17 @@ func apply_movement(delta: float):
 		velocity.x = move_toward(velocity.x, 0.0, current_friction * delta)
 
 
+func apply_gravity(delta):
+	if !on_floor and apply_gravity: velocity += body.get_gravity() * delta
+
+
 func jump():
 	if (on_floor or coyote_timer > 0.0) and available_jumps > 0:
 		available_jumps -= 1
 		velocity.y = jump_velocity
 		coyote_timer = 0.0
 		jump_buffer_timer = 0.0
-
+		jump_cut_factor = 0.35
 
 func try_dash():
 	print(dash_target)
@@ -143,14 +146,14 @@ func finish_dash():
 func set_control_mode(moving: bool, gravity: bool = true, stop: bool = false):
 	can_move = moving
 	force_stop = stop
-	apply_gravity = gravity
+	gravity = gravity
 
 
 func temporal_lock(duration: float):
 	set_control_mode(false, false)
 	temporal_lock_time = duration
 	temporal_lock_timer = temporal_lock_time
-	set_velocity(Vector2.ZERO)
+	velocity = Vector2.ZERO
 
 
 func update_temporal_lock_timer(delta: float):
@@ -162,7 +165,6 @@ func update_temporal_lock_timer(delta: float):
 
 func add_impulse(impulse: Vector2):
 	velocity += impulse
-
 
 func set_velocity(new_vel: Vector2):
 	velocity = new_vel

@@ -13,13 +13,22 @@
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1gpb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6s0i"]
-size = Vector2(193, 204)
+size = Vector2(193, 231)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ree5"]
+size = Vector2(312, 524)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b7q17"]
+size = Vector2(161.61917, 198.8696)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3pyu"]
+size = Vector2(25, 153)
 
 [node name="World" type="Node2D" unique_id=554663743]
 position = Vector2(8, 8)
 
 [node name="Player" parent="." unique_id=493283035 instance=ExtResource("2_pkg7o")]
-position = Vector2(568, 584)
+position = Vector2(464, 592)
 
 [node name="WorldUI" parent="." unique_id=1752131884 instance=ExtResource("1_dwbse")]
 position = Vector2(1576, 508)
@@ -35,7 +44,7 @@ position = Vector2(1576, 508)
 collision_mask = 63
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1017191963]
-position = Vector2(80, -28)
+position = Vector2(80, -23.5)
 shape = SubResource("RectangleShape2D_i6s0i")
 debug_color = Color(0.7, 0.7, 0.7, 0)
 
@@ -45,15 +54,70 @@ shape = SubResource("RectangleShape2D_i6s0i")
 debug_color = Color(0.7, 0.7, 0.7, 0)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=983197093]
-position = Vector2(624, 132)
+position = Vector2(1208, 60)
 shape = SubResource("RectangleShape2D_i6s0i")
 debug_color = Color(0.7, 0.7, 0.7, 0)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=907839394]
+position = Vector2(1344, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1667957784]
+position = Vector2(-132, -32)
+shape = SubResource("RectangleShape2D_0ree5")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1025515490]
+position = Vector2(1344, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1841112296]
+position = Vector2(440.67505, -114)
+scale = Vector2(3.163764, 0.78443354)
+shape = SubResource("RectangleShape2D_b7q17")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D4" unique_id=185858873]
+position = Vector2(800.33765, -184)
+scale = Vector2(3.163764, 0.78443354)
+shape = SubResource("RectangleShape2D_b7q17")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D4" unique_id=657377840]
+position = Vector2(1272, -136.00002)
+rotation = 0.20113236
+scale = Vector2(3.163764, 0.78443354)
+shape = SubResource("RectangleShape2D_b7q17")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D4" unique_id=355626664]
+position = Vector2(1584, 96)
+rotation = 1.5707964
+scale = Vector2(3.163764, 0.78443354)
+shape = SubResource("RectangleShape2D_b7q17")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1757878800]
+position = Vector2(1344, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=2117131657]
+position = Vector2(760, 344)
+shape = SubResource("RectangleShape2D_n3pyu")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D5" unique_id=2098686508]
+position = Vector2(968, 336)
+shape = SubResource("RectangleShape2D_n3pyu")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1598608124]
+position = Vector2(1160, 344)
+shape = SubResource("RectangleShape2D_n3pyu")
+debug_color = Color(1, 1, 1, 0)
 
 [node name="Anchor" parent="." unique_id=1321797534 instance=ExtResource("3_gbfbk")]
 position = Vector2(264, 320)
 
 [node name="Anchor2" parent="." unique_id=1260430380 instance=ExtResource("3_gbfbk")]
-position = Vector2(889, 320)
+position = Vector2(-840, 320)
 
 [node name="Lost Item" parent="." unique_id=901195140 instance=ExtResource("6_ic0uy")]
 position = Vector2(760, 633)
@@ -61,17 +125,17 @@ ability_resource = ExtResource("7_pkg7o")
 is_ability = true
 
 [node name="Lost Item2" parent="." unique_id=1934158250 instance=ExtResource("6_ic0uy")]
-position = Vector2(1712, 408)
+position = Vector2(1104, 16)
 ability_resource = ExtResource("8_gbfbk")
 
 [node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("9_ioo17")]
 position = Vector2(64, 552)
 
 [node name="Ring" parent="." unique_id=1469407233 instance=ExtResource("4_ioo17")]
-position = Vector2(376, 600)
+position = Vector2(760, 600)
 
 [node name="Ring2" parent="." unique_id=1805167021 instance=ExtResource("4_ioo17")]
-position = Vector2(2112, 400)
+position = Vector2(2824, 424)
 
 [node name="platform" parent="." unique_id=18895558 instance=ExtResource("5_wse8f")]
-position = Vector2(1648, 616)
+position = Vector2(1632, 616)

@@ -7,7 +7,7 @@ extends Pickable
 #it respwans shortly after tho
 
 var dropp_check_timer: float
-var drop_check_time: float = 0.2
+var drop_check_time: float = 0.15
 
 
 func _physics_process(delta: float) -> void:

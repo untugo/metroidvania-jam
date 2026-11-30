@@ -12,7 +12,7 @@ var min_zoom: Vector2 = Vector2(1.4, 1.4)
 var max_zoom: Vector2 = Vector2(0.90, 0.90)
 var target_zoom: Vector2
 
-var base_zoom: Vector2 = Vector2(1.0, 1.0)
+var base_zoom: Vector2 = Vector2(1.1, 1.1)
 var base_offset: Vector2 = Vector2(0, -180)
 
 var movement_zoom: Vector2
