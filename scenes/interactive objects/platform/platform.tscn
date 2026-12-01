@@ -12,6 +12,9 @@ size = Vector2(126, 20)
 [sub_resource type="CircleShape2D" id="CircleShape2D_p62nm"]
 radius = 144.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1gpb"]
+size = Vector2(119, 11)
+
 [node name="Platform" type="RigidBody2D" unique_id=18895558]
 collision_layer = 25
 mass = 0.3
@@ -45,4 +48,17 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_p62nm")
 debug_color = Color(1, 1, 1, 0)
 
+[node name="PlayerChecker" type="Area2D" parent="." unique_id=1458710225]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerChecker" unique_id=738344107]
+position = Vector2(-0.5, -14.5)
+shape = SubResource("RectangleShape2D_b1gpb")
+
+[node name="FallingTimer" type="Timer" parent="." unique_id=1677981506]
+one_shot = true
+
 [connection signal="body_exited" from="Pickable Area" to="." method="_on_pickable_area_body_exited"]
+[connection signal="area_entered" from="PlayerChecker" to="." method="_on_player_checker_area_entered"]
+[connection signal="timeout" from="FallingTimer" to="." method="_on_falling_timer_timeout"]
