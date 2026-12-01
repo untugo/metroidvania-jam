@@ -1,0 +1,15 @@
+MC.png
+	size: 1024, 1024
+	filter: Linear, Linear
+pose1
+	bounds: 399, 180, 342, 364
+	offsets: 1, 1, 344, 366
+	rotate: 90
+pose2
+	bounds: 6, 6, 345, 339
+	offsets: 2, 1, 348, 342
+pose3
+	bounds: 6, 351, 387, 590
+	offsets: 1, 2, 389, 594
+pose3_alt
+	bounds: 399, 528, 389, 413

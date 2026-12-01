@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://dhk0oicx1dwl0" path="res://scripts/player scripts/ability_manager.gd" id="7_y4r1p"]
 [ext_resource type="Script" uid="uid://clvxwxdnqv06j" path="res://speed_guage.gd" id="10_urp6f"]
 [ext_resource type="PackedScene" uid="uid://6yd8lt31i26i" path="res://scenes/UI/UI game/game_ui.tscn" id="11_nvl01"]
+[ext_resource type="SpineAtlasResource" uid="uid://bgkupp64v8l11" path="res://assets/prototype/MC.atlas" id="15_u1c27"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://nayoso34wmq8" path="res://assets/prototype/MC.spine-json" id="16_op7ga"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(44, 44)
@@ -23,6 +25,10 @@ radius = 128.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1gpb"]
 size = Vector2(48, 48)
+
+[sub_resource type="SpineSkeletonDataResource" id="SpineSkeletonDataResource_i6s0i"]
+atlas_res = ExtResource("15_u1c27")
+skeleton_file_res = ExtResource("16_op7ga")
 
 [node name="Player" type="CharacterBody2D" unique_id=493283035]
 collision_layer = 2
@@ -154,6 +160,15 @@ player = NodePath("..")
 [node name="GameUI" parent="." unique_id=1943771930 node_paths=PackedStringArray("player") instance=ExtResource("11_nvl01")]
 visible = false
 player = NodePath("..")
+
+[node name="SpineSprite" type="SpineSprite" parent="." unique_id=2064341799]
+skeleton_data_res = SubResource("SpineSkeletonDataResource_i6s0i")
+preview_skin = "Default"
+preview_animation = "-- Empty --"
+preview_frame = false
+preview_time = 0.0
+position = Vector2(0, 24)
+scale = Vector2(0.24000108, 0.24000108)
 
 [connection signal="body_entered" from="Hand/reach" to="Hand" method="_on_reach_body_entered"]
 [connection signal="body_exited" from="Hand/reach" to="Hand" method="_on_reach_body_exited"]

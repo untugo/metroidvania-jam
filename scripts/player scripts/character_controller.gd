@@ -5,30 +5,31 @@ extends Node
 @onready var ground_checker: RayCast2D = $"../Ground Checker"
 
 var on_floor: bool  = true
+var on_wall: bool  = false
 var direction: float
 var velocity: Vector2
 var dash_target
 
 @export var jump_velocity: float = -480.0
 @export var peak_velocity_air: float = 300.0
-@export var peak_velocity_ground: float = 350.0
+@export var peak_velocity_ground: float = 380.0
 
 var current_friction: float
-@export var friction_air: float = 100.0
+@export var friction_air: float = 600.0
 @export var friction_ground: float = 2200.0
-@export var turn_around_friction: float = 9850.0
+@export var turn_around_friction: float = 10000.0
 
 var current_accel_rate: float
-@export var accel_rate_air: float = 900.0
-@export var accel_rate_ground: float = 2200.0
+@export var accel_rate_air: float = 800.0
+@export var accel_rate_ground: float = 1400.0
 
 @export var jump_cut_factor: float = 0.35
 @onready var hand: Hand = $"../Hand"
 
 # these guys are for the walljump itself
-@export var wall_jump_horizontal: float = 110.0
+@export var wall_jump_horizontal: float = 300.0
 @export var wall_jump_up_velocity: float = 480.0
-@export var wall_jump_decay: float = 25.42
+@export var wall_jump_decay: float = 85.42
 @export var wall_jump_min_velocity: float = 220.0
 
 # these three are for locking the movement
@@ -45,7 +46,7 @@ var last_wall_normal: Vector2 = Vector2.ZERO
 
 # wall slide
 @export var wall_slide_speed: float = 90.0
-@export var wall_slide_max_speed: float = 300.0
+@export var wall_slide_max_speed: float = 380.0
 @export var wall_slide_ramp_time: float = 1.0
 
 var wall_slide_timer: float = 0.0
@@ -64,8 +65,8 @@ var available_jumps: int
 var available_jumps_max: int = 1
 
 #controll flags
-var can_move: bool = true           #false to lock movement
-var force_stop: bool = false        #true to kill velocity
+var can_move: bool = true     #false to lock movement
+var force_stop: bool = false  #true to kill velocity
 var gravity: bool = true      #false to stop apply gravity gravity
 
 
@@ -130,12 +131,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func apply_movement(delta: float):
-	
 	if wall_jump_lock_timer > 0.0:
 		wall_jump_lock_timer = max(wall_jump_lock_timer - get_physics_process_delta_time(), 0.0)
 		return
 	
 	on_floor = body.is_on_floor()
+	on_wall = body.is_on_wall()
 	var target_speed: float = peak_velocity_ground if on_floor else peak_velocity_air
 	
 	current_accel_rate = accel_rate_ground if on_floor else accel_rate_air
