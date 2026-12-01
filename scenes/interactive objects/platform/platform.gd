@@ -6,11 +6,19 @@ extends Pickable
 #we could make the platform break to avoid players abusing it
 #it respwans shortly after tho
 
+@export var phycical: bool = true
+@onready var falling_timer: Timer = $FallingTimer
+
 var dropp_check_timer: float
 var drop_check_time: float = 0.15
 
+func _ready() -> void:
+	freeze_mode = self.FREEZE_MODE_KINEMATIC
+
 
 func _physics_process(delta: float) -> void:
+	self.freeze = not phycical
+	
 	if state == STATES.THROWN and linear_velocity.length() < 10.0: dropp_check_timer -= delta
 	else: dropp_check_timer = drop_check_time
 	
@@ -49,3 +57,11 @@ func throw(direction: Vector2, power: float):
 
 func _on_pickable_area_body_exited(body: Player) -> void:
 	if state == STATES.HELD: body.hand.drop_held_object()
+
+
+func _on_player_checker_area_entered(_area: Area2D) -> void:
+	falling_timer.start()
+
+
+func _on_falling_timer_timeout() -> void:
+	phycical = true

@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cbjrpgy1q8la"]
 
-[ext_resource type="PackedScene" uid="uid://brkul1mkqnthx" path="res://scenes/UI/UI world/world_ui.tscn" id="1_dwbse"]
-[ext_resource type="PackedScene" uid="uid://br5r2ckil35is" path="res://player.tscn" id="2_pkg7o"]
-[ext_resource type="PackedScene" uid="uid://bprfbx5e0jkk7" path="res://scenes/interactive objects/ring anchor/ring_anchor.tscn" id="3_gbfbk"]
-[ext_resource type="PackedScene" uid="uid://coy6x8uc2rt8k" path="res://scenes/abilitiy objects/ring/ring.tscn" id="4_ioo17"]
-[ext_resource type="PackedScene" uid="uid://c0gd3dcg2h2cd" path="res://scenes/interactive objects/platform/platform.tscn" id="5_wse8f"]
-[ext_resource type="PackedScene" uid="uid://clttuykd7wd0h" path="res://scenes/interactive objects/lost item/lost_item.tscn" id="6_ic0uy"]
-[ext_resource type="Resource" uid="uid://dqrmn53rsdke6" path="res://resources/abilitiies/ring_ability.tres" id="7_pkg7o"]
-[ext_resource type="Resource" uid="uid://cwf441fnliy3" path="res://resources/abilitiies/empty_ability.tres" id="8_gbfbk"]
-[ext_resource type="PackedScene" uid="uid://do1ryyu8dflta" path="res://scenes/enemy.tscn" id="9_ioo17"]
+[ext_resource type="PackedScene" uid="uid://br5r2ckil35is" path="res://scenes/player.tscn" id="1_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://brkul1mkqnthx" path="res://scenes/UI/UI world/world_ui.tscn" id="2_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://bprfbx5e0jkk7" path="res://scenes/interactive objects/ring anchor/ring_anchor.tscn" id="3_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://clttuykd7wd0h" path="res://scenes/interactive objects/lost item/lost_item.tscn" id="4_q5onr"]
+[ext_resource type="Resource" uid="uid://dqrmn53rsdke6" path="res://resources/abilitiies/ring_ability.tres" id="5_jhx03"]
+[ext_resource type="Resource" uid="uid://cwf441fnliy3" path="res://resources/abilitiies/empty_ability.tres" id="6_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://do1ryyu8dflta" path="res://scenes/enemy.tscn" id="7_xo05s"]
+[ext_resource type="PackedScene" uid="uid://coy6x8uc2rt8k" path="res://scenes/abilitiy objects/ring/ring.tscn" id="8_dss4m"]
+[ext_resource type="PackedScene" uid="uid://c0gd3dcg2h2cd" path="res://scenes/interactive objects/platform/platform.tscn" id="9_7t5mc"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1gpb"]
 
@@ -27,13 +27,13 @@ size = Vector2(25, 153)
 [node name="World" type="Node2D" unique_id=554663743]
 position = Vector2(8, 8)
 
-[node name="Player" parent="." unique_id=493283035 instance=ExtResource("2_pkg7o")]
+[node name="Player" parent="." unique_id=493283035 instance=ExtResource("1_7r4gi")]
 position = Vector2(464, 592)
 floor_stop_on_slope = true
 floor_constant_speed = true
 floor_snap_length = 8.0
 
-[node name="WorldUI" parent="." unique_id=1752131884 instance=ExtResource("1_dwbse")]
+[node name="WorldUI" parent="." unique_id=1752131884 instance=ExtResource("2_w7kh3")]
 position = Vector2(1576, 508)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1414038720]
@@ -116,29 +116,33 @@ position = Vector2(1160, 344)
 shape = SubResource("RectangleShape2D_n3pyu")
 debug_color = Color(1, 1, 1, 0)
 
-[node name="Anchor" parent="." unique_id=1321797534 instance=ExtResource("3_gbfbk")]
+[node name="Anchor" parent="." unique_id=1321797534 instance=ExtResource("3_e3hyu")]
 position = Vector2(2320, 288)
 
-[node name="Anchor2" parent="." unique_id=1260430380 instance=ExtResource("3_gbfbk")]
+[node name="Anchor2" parent="." unique_id=1260430380 instance=ExtResource("3_e3hyu")]
 position = Vector2(-1496, 336)
 
-[node name="Lost Item" parent="." unique_id=901195140 instance=ExtResource("6_ic0uy")]
+[node name="Lost Item" parent="." unique_id=901195140 instance=ExtResource("4_q5onr")]
 position = Vector2(760, 633)
-ability_resource = ExtResource("7_pkg7o")
+ability_resource = ExtResource("5_jhx03")
 is_ability = true
 
-[node name="Lost Item2" parent="." unique_id=1934158250 instance=ExtResource("6_ic0uy")]
+[node name="Lost Item2" parent="." unique_id=1934158250 instance=ExtResource("4_q5onr")]
 position = Vector2(1104, 16)
-ability_resource = ExtResource("8_gbfbk")
+ability_resource = ExtResource("6_o8fc1")
 
-[node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("9_ioo17")]
+[node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("7_xo05s")]
 position = Vector2(-8, 312)
 
-[node name="Ring" parent="." unique_id=1469407233 instance=ExtResource("4_ioo17")]
+[node name="Ring" parent="." unique_id=1469407233 instance=ExtResource("8_dss4m")]
 position = Vector2(760, 600)
 
-[node name="Ring2" parent="." unique_id=1805167021 instance=ExtResource("4_ioo17")]
+[node name="Ring2" parent="." unique_id=1805167021 instance=ExtResource("8_dss4m")]
 position = Vector2(2824, 424)
 
-[node name="platform" parent="." unique_id=18895558 instance=ExtResource("5_wse8f")]
+[node name="platform" parent="." unique_id=18895558 instance=ExtResource("9_7t5mc")]
 position = Vector2(1632, 616)
+
+[node name="Platform" parent="." unique_id=578613520 instance=ExtResource("9_7t5mc")]
+position = Vector2(954, 548)
+phycical = false
