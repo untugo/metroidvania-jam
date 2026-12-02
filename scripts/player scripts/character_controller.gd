@@ -69,24 +69,47 @@ var can_move: bool = true     #false to lock movement
 var force_stop: bool = false  #true to kill velocity
 var gravity: bool = true      #false to stop apply gravity gravity
 
+# dash fix
+var active_anchor: RingAnchor = null
+@export var dash_speed: float = 2000.0
+@export var dash_arrive_distance: float = 16.0
+
+var can_dash: bool = true
+var was_on_floor: bool = true
+
 
 func _physics_process(delta: float):
-	if !body: return
-	
+	if !body:
+		return
+
+	was_on_floor = on_floor
+	on_floor = body.is_on_floor()
+	on_wall = body.is_on_wall()
+
+	if on_floor and !was_on_floor:
+		can_dash = true
+
+	on_floor = body.is_on_floor()
+	on_wall = body.is_on_wall()
+
 	apply_ground_alignement(delta)
 	update_temporal_lock_timer(delta)
 	update_wall_coyote(delta)
-	wall_slide(delta)
-	
-	if can_move:
-		calculate_movement(delta)
-		apply_movement(delta)
-	if gravity:
-		if !on_floor: velocity += body.get_gravity() * delta
+
+	if active_anchor != null:
+		process_anchor_dash(delta)
+	else:
+		wall_slide(delta)
+		if can_move:
+			calculate_movement(delta)
+			apply_movement(delta)
+		if gravity and !on_floor:
+			velocity += body.get_gravity() * delta
 
 	body.velocity = velocity
 	body.move_and_slide()
-	if force_stop: body.velocity = lerp(velocity, Vector2.ZERO, 4 * delta)
+	if force_stop:
+		body.velocity = lerp(velocity, Vector2.ZERO, 4 * delta)
 	velocity = body.velocity
 
 
@@ -126,8 +149,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		velocity.y *= jump_cut_factor
 
 	if event.is_action_pressed("DASH") and not event.is_echo():
-		return
-		#try_dash()
+		try_dash()
 
 
 func apply_movement(delta: float):
@@ -141,6 +163,7 @@ func apply_movement(delta: float):
 	
 	current_accel_rate = accel_rate_ground if on_floor else accel_rate_air
 	current_friction = friction_ground if on_floor else friction_air
+	
 	if direction != 0.0:
 		var alignment: float = Vector2(velocity.x, 0.0).dot(Vector2(direction, 0.0))
 		if alignment < 0.0:
@@ -152,7 +175,9 @@ func apply_movement(delta: float):
 
 
 func apply_gravity(delta):
-	if !on_floor and apply_gravity: velocity += body.get_gravity() * delta
+	if gravity:
+		if !body.is_on_floor():
+			velocity += body.get_gravity() * delta
 
 
 func jump():
@@ -166,32 +191,49 @@ func jump():
 
 
 func try_dash():
-	print(dash_target)
-	if dash_target is Ring: ring_dash(dash_target)
-	elif dash_target is RingAnchor: anchor_dash(dash_target)
-	
-	#debug
-	else: hand.confusion()
+	if !can_dash or active_anchor != null:
+		return
+
+	if dash_target is Ring:
+		ring_dash(dash_target)
+	elif dash_target is RingAnchor:
+		anchor_dash(dash_target)
+	else:
+		hand.confusion()
 
 
 func anchor_dash(anchor: RingAnchor):
-	var dash_direction = body.global_position.direction_to(anchor.global_position)
+	if not is_instance_valid(anchor) or !can_dash:
+		return
 
+	can_dash = false
+	active_anchor = anchor
+	dash_target = null
 	set_control_mode(false, false, false)
-	set_velocity(Vector2.ZERO)
-	set_velocity(dash_direction * 2000)
-	if body.global_position.direction_to(anchor.global_position).length() <= 0.1:
+
+
+func process_anchor_dash(_delta: float):
+	if not is_instance_valid(active_anchor):
 		finish_dash()
+		return
+
+	var to_anchor: Vector2 = active_anchor.global_position - body.global_position
+	if to_anchor.length() <= dash_arrive_distance:
+		finish_dash()
+		return
+
+	velocity = to_anchor.normalized() * dash_speed
+
+
+func finish_dash():
+	active_anchor = null
+	dash_target = null
+	velocity *= 0.5
+	set_control_mode(true, true, false)
 
 
 #unlockable..?
 func ring_dash(ring: Ring): pass
-
-
-func finish_dash():
-	dash_target = null
-	set_control_mode(true)
-	body.velocity = velocity / 2
 
 
 #used by player states
