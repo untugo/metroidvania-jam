@@ -146,3 +146,4 @@ position = Vector2(1632, 616)
 [node name="Platform" parent="." unique_id=578613520 instance=ExtResource("9_7t5mc")]
 position = Vector2(954, 548)
 phycical = false
+respawnable = true
