@@ -9,11 +9,14 @@ extends Pickable
 @export var phycical: bool = true
 @export var respawnable: bool = false
 @export var respawn_time: float = 2.0
+@export var on_floor: bool = false
 
 @onready var falling_timer: Timer = $FallingTimer
 @onready var respawn_timer: Timer = $RespawningTimer
+@onready var ground_detector: RayCast2D = $GroundDetection
 
 @onready var initial_position: Vector2 = self.position
+@onready var initial_rotation: float = self.rotation
 
 var dropp_check_timer: float
 var drop_check_time: float = 0.15
@@ -36,6 +39,8 @@ func _physics_process(delta: float) -> void:
 		pick_up_locked = false
 		set_state(STATES.DROPPED)
 		set_physics_process(false)
+		
+	on_floor = ground_detector.is_colliding()
 
 
 func pick_up(holder):
@@ -90,4 +95,5 @@ func _on_respawning_timer_timeout() -> void:
 	phycical = false
 	freeze = true
 	global_position = initial_position
+	global_rotation = initial_rotation
 	set_physics_process(false)
