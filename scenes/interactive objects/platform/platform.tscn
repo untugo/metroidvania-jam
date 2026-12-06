@@ -63,6 +63,9 @@ one_shot = true
 wait_time = 2.0
 one_shot = true
 
+[node name="GroundDetection" type="RayCast2D" parent="." unique_id=679038650]
+target_position = Vector2(0, 21)
+
 [connection signal="body_exited" from="Pickable Area" to="." method="_on_pickable_area_body_exited"]
 [connection signal="area_entered" from="PlayerChecker" to="." method="_on_player_checker_area_entered"]
 [connection signal="timeout" from="FallingTimer" to="." method="_on_falling_timer_timeout"]
