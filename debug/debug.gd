@@ -33,9 +33,11 @@ func _process(delta: float) -> void:
 	"5: CENTERING" + "\n" +
 	"\n" +
 	"poket rings: " + str(ring_manager.pocket_rings) + "\n" +
-	"world rings: " + str(ring_manager.world_rings)
-	
-	
+	"world rings: " + str(ring_manager.world_rings) + "\n" +
+	"\n" +
+	"Aim Target: " + str(hand.targeted_object)
+
+
 )
 
 

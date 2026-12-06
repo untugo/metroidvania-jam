@@ -1,7 +1,7 @@
 class_name MovementComponent
 extends Node
 
-@onready var body: CharacterBody2D = self.get_parent()
+@onready var body: Player = self.get_parent()
 @onready var ground_checker: RayCast2D = $"../Ground Checker"
 
 var on_floor: bool  = true
@@ -10,18 +10,20 @@ var direction: float
 var velocity: Vector2
 var dash_target
 
-@export var jump_velocity: float = -480.0
+@export var jump_velocity: float = -500.0
 @export var peak_velocity_air: float = 300.0
-@export var peak_velocity_ground: float = 380.0
+@export var peak_velocity_ground: float = 500.0
+var gravity_scale: Vector2
+var def_gravity_scale: Vector2
 
 var current_friction: float
-@export var friction_air: float = 600.0
-@export var friction_ground: float = 2200.0
+@export var friction_air: float = 750.0
+@export var friction_ground: float = 3400.0
 @export var turn_around_friction: float = 10000.0
 
 var current_accel_rate: float
-@export var accel_rate_air: float = 800.0
-@export var accel_rate_ground: float = 1400.0
+@export var accel_rate_air: float = 1650.0
+@export var accel_rate_ground: float = 2800.0
 
 @export var jump_cut_factor: float = 0.35
 @onready var hand: Hand = $"../Hand"
@@ -72,16 +74,25 @@ var gravity: bool = true      #false to stop apply gravity gravity
 # dash fix
 var active_anchor: RingAnchor = null
 @export var dash_speed: float = 2000.0
-@export var dash_arrive_distance: float = 16.0
+@export var dash_arrive_distance: float = 25.0
 
 var can_dash: bool = true
 var was_on_floor: bool = true
 
+#could use for cool stuff later on
+#var wall_normal: Vector2 = body.get_wall_normal()
+#var on_wall_direction: float = sign(-wall_normal.x)
+
+
+func _ready() -> void:
+	gravity_scale = body.get_gravity()
+	def_gravity_scale = body.get_gravity()
+
 
 func _physics_process(delta: float):
-	if !body:
-		return
+	if !body: return
 
+	corner_correction(6, delta)
 	was_on_floor = on_floor
 	on_floor = body.is_on_floor()
 	on_wall = body.is_on_wall()
@@ -117,7 +128,7 @@ func apply_ground_alignement(delta):
 	var normal = ground_checker.get_collision_normal()
 	var target_rotation = normal.angle() + PI / 2
 	body.global_rotation = lerp_angle(body.global_rotation, target_rotation, 20.0 * delta)
-	if abs(target_rotation) > 1.15: body.global_rotation = lerp_angle(body.global_rotation, 0.0, 20.0 * delta)
+	if abs(target_rotation) > 1.12: body.global_rotation = lerp_angle(body.global_rotation, 0.0, 20.0 * delta)
 	if !on_floor: body.rotation = 0.0
 
 
@@ -140,6 +151,33 @@ func calculate_movement(delta):
 			wall_jump()
 
 
+#VolTer - Corner Correction in 3 minutes
+func corner_correction(ammount: int, delta: float):
+	#vetical corection
+	#checks if moving the player at it's current y velocity will result in a collision
+	if velocity.y <= 0.0 and body.test_move(body.global_transform, Vector2(0.0, velocity.y * delta)):
+		#steps outward 1 pixel at a time up to the max forgiveness distance / ammount
+		for i in range(1, ammount):
+			#this bit is confusing
+			for j in [-1.0, 1.0]:
+				#pretends the player moved i pixels left or right and if the player can move straight up without colliding applies the offset
+				if !body.test_move(body.global_transform.translated(Vector2(i * j, 0)), Vector2(0, velocity.y * delta)):
+					body.translate(Vector2(i * j, 0))
+					return
+
+	#horizontal corection
+	#checks if moving the player at it's current x velocity will result in a collision
+	if !on_floor and velocity.x != 0.0 and body.test_move(body.global_transform, Vector2(velocity.x * delta, 0.0)):
+		# Only step upward (-Y) to lift the player over a ledge
+		for i in range(1, ammount * 1.5):
+			var offset: Vector2 = Vector2(0.0, -i)
+			#pretends the player moved -i pixels and if the player can move straight foeward without colliding applies the offset
+			if !body.test_move(body.global_transform.translated(offset), Vector2(velocity.x * delta, 0.0)): 
+				body.global_position += offset
+				velocity * 6
+				return
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	#moved away to sync to process
 	#if event.is_action_pressed("JUMP") and not event.is_echo():
@@ -147,6 +185,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_released("JUMP") and velocity.y < -100.0: 
 		velocity.y *= jump_cut_factor
+		gravity_scale *= 800
 
 	if event.is_action_pressed("DASH") and not event.is_echo():
 		try_dash()
@@ -166,7 +205,7 @@ func apply_movement(delta: float):
 	
 	if direction != 0.0:
 		var alignment: float = Vector2(velocity.x, 0.0).dot(Vector2(direction, 0.0))
-		if alignment < 0.0:
+		if on_floor and alignment < 0.0:
 			velocity.x = move_toward(velocity.x, 0.0, 9850 * delta)
 		else:
 			velocity.x = move_toward(velocity.x, direction * target_speed, current_accel_rate * delta)
@@ -176,8 +215,11 @@ func apply_movement(delta: float):
 
 func apply_gravity(delta):
 	if gravity:
-		if !body.is_on_floor():
-			velocity += body.get_gravity() * delta
+		if !on_floor:
+			velocity += gravity_scale * delta
+			print(gravity_scale)
+		else:
+			gravity_scale = def_gravity_scale
 
 
 func jump():
@@ -290,6 +332,7 @@ func wall_jump():
 	jump_buffer_timer = 0.0
 	coyote_timer = 0.0
 	available_jumps = 0
+	body.camera_component.set_state(body.camera_component.STATES.DEFAULT)
 
 
 func wall_slide(delta: float):

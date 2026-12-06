@@ -22,7 +22,7 @@ size = Vector2(312, 524)
 size = Vector2(161.61917, 198.8696)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3pyu"]
-size = Vector2(25, 153)
+size = Vector2(51.5, 153)
 
 [node name="World" type="Node2D" unique_id=554663743]
 position = Vector2(8, 8)
@@ -107,7 +107,7 @@ shape = SubResource("RectangleShape2D_n3pyu")
 debug_color = Color(1, 1, 1, 0)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D5" unique_id=2098686508]
-position = Vector2(968, 336)
+position = Vector2(954.75, 336)
 shape = SubResource("RectangleShape2D_n3pyu")
 debug_color = Color(1, 1, 1, 0)
 
@@ -132,7 +132,7 @@ position = Vector2(1104, 16)
 ability_resource = ExtResource("6_o8fc1")
 
 [node name="Area2D" parent="." unique_id=1049215751 instance=ExtResource("7_xo05s")]
-position = Vector2(-8, 312)
+position = Vector2(-160, 401)
 
 [node name="Ring" parent="." unique_id=1469407233 instance=ExtResource("8_dss4m")]
 position = Vector2(760, 600)
@@ -144,6 +144,11 @@ position = Vector2(2824, 424)
 position = Vector2(1632, 616)
 
 [node name="Platform" parent="." unique_id=578613520 instance=ExtResource("9_7t5mc")]
-position = Vector2(954, 548)
+position = Vector2(954, 508)
+phycical = false
+respawnable = true
+
+[node name="Platform3" parent="." unique_id=391167452 instance=ExtResource("9_7t5mc")]
+position = Vector2(799, 174)
 phycical = false
 respawnable = true

@@ -61,7 +61,8 @@ func start_aiming():
 	ray_cast.enabled = true
 	is_aiming = true
 	if aim_pivot: aim_pivot.visible = true
-	Engine.time_scale = 0.07
+	Engine.time_scale = 0.0
+	
 	#if movement_component.on_floor:
 		#movement_component.add_impulse(Vector2(0.0, -300.0)) meh...
 	#a signal based approach might be better for modularity
@@ -129,7 +130,9 @@ func drop_held_object():
 
 
 func try_throw():
-	if targeted_object is RingAnchor and held_object is Ring: throw_held_object_at_anchor(targeted_object)
+	if is_instance_valid(targeted_object) and targeted_object is RingAnchor and held_object is Ring: 
+		throw_held_object_at_anchor(targeted_object)
+	
 	else: throw_held_object()
 
 

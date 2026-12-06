@@ -1,30 +1,38 @@
 [gd_scene format=3 uid="uid://br5r2ckil35is"]
 
-[ext_resource type="Script" uid="uid://c37mbqpknbk86" path="res://scenes/interactive objects/player scripts/references.gd" id="1_smehm"]
-[ext_resource type="Texture2D" uid="uid://b7n2gxcd8rxmu" path="res://assets/textures/icon.svg" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://c37mbqpknbk86" path="res://scripts/player scripts/references.gd" id="1_smehm"]
 [ext_resource type="PackedScene" uid="uid://bat2wv1lxk2ll" path="res://scenes/UI/debug_ui.tscn" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://6341lixl4ox8" path="res://assets/textures/arrow.png" id="3_qhqgy"]
-[ext_resource type="Script" uid="uid://ct3ne7v18djxs" path="res://scenes/interactive objects/player scripts/bow.gd" id="4_bwjto"]
-[ext_resource type="Script" uid="uid://csmy8ycycfqb0" path="res://scenes/interactive objects/player scripts/character_controller.gd" id="4_dqkch"]
-[ext_resource type="Script" uid="uid://d277b1st2b5i2" path="res://scenes/interactive objects/player scripts/enemy_colider.gd" id="5_ivps1"]
-[ext_resource type="Script" uid="uid://dfi1dyr3i54vx" path="res://scenes/interactive objects/player scripts/camera_controller.gd" id="5_qlg0r"]
-[ext_resource type="Script" uid="uid://657ashe4v6co" path="res://scenes/interactive objects/player scripts/hand_controller.gd" id="6_fjrip"]
+[ext_resource type="Script" uid="uid://dwhw0u1c8c1rm" path="res://scripts/player scripts/sword.gd" id="4_a8ls1"]
+[ext_resource type="Script" uid="uid://ct3ne7v18djxs" path="res://scripts/player scripts/bow.gd" id="4_bwjto"]
+[ext_resource type="Script" uid="uid://csmy8ycycfqb0" path="res://scripts/player scripts/character_controller.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://d277b1st2b5i2" path="res://scripts/player scripts/enemy_colider.gd" id="5_ivps1"]
+[ext_resource type="Script" uid="uid://dfi1dyr3i54vx" path="res://scripts/player scripts/camera_controller.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://657ashe4v6co" path="res://scripts/player scripts/hand_controller.gd" id="6_fjrip"]
 [ext_resource type="PackedScene" uid="uid://dkoa5p2fxrarr" path="res://scenes/UI/UI character/character_ui.tscn" id="7_fjrip"]
-[ext_resource type="Script" uid="uid://b7qrtf8yav00o" path="res://scenes/interactive objects/player scripts/ring_manager.gd" id="7_ur7pv"]
-[ext_resource type="Script" uid="uid://dhk0oicx1dwl0" path="res://scenes/interactive objects/player scripts/ability_manager.gd" id="7_y4r1p"]
-[ext_resource type="Script" uid="uid://clvxwxdnqv06j" path="res://scenes/interactive objects/player scripts/speed_guage.gd" id="10_urp6f"]
+[ext_resource type="Script" uid="uid://b7qrtf8yav00o" path="res://scripts/player scripts/ring_manager.gd" id="7_ur7pv"]
+[ext_resource type="Script" uid="uid://dhk0oicx1dwl0" path="res://scripts/player scripts/ability_manager.gd" id="7_y4r1p"]
+[ext_resource type="Script" uid="uid://clvxwxdnqv06j" path="res://scripts/player scripts/speed_guage.gd" id="10_urp6f"]
 [ext_resource type="PackedScene" uid="uid://6yd8lt31i26i" path="res://scenes/UI/UI game/game_ui.tscn" id="11_nvl01"]
 [ext_resource type="SpineAtlasResource" uid="uid://bgkupp64v8l11" path="res://assets/prototype/MC.atlas" id="15_u1c27"]
 [ext_resource type="SpineSkeletonFileResource" uid="uid://nayoso34wmq8" path="res://assets/prototype/MC.spine-json" id="16_op7ga"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(44, 44)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a8ls1"]
+radius = 8.0
+height = 68.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oprun"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ree5"]
+size = Vector2(133, 64)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i6s0i"]
 radius = 128.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1gpb"]
-size = Vector2(48, 48)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qfm1y"]
+radius = 14.0
+height = 82.0
 
 [sub_resource type="SpineSkeletonDataResource" id="SpineSkeletonDataResource_i6s0i"]
 atlas_res = ExtResource("15_u1c27")
@@ -52,12 +60,15 @@ drag_bottom_margin = 0.05
 editor_draw_limits = true
 editor_draw_drag_margin = true
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1838671677]
-scale = Vector2(0.33984378, 0.33984378)
-texture = ExtResource("2_qhqgy")
+[node name="Collision Mid" type="CollisionShape2D" parent="." unique_id=435047521 groups=["player"]]
+position = Vector2(1, -15)
+shape = SubResource("CapsuleShape2D_a8ls1")
+debug_color = Color(1, 1, 1, 0)
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=435047521 groups=["player"]]
-shape = SubResource("RectangleShape2D_g2els")
+[node name="Collision Low" type="CollisionShape2D" parent="." unique_id=1506407409 groups=["player"]]
+position = Vector2(0, 11)
+shape = SubResource("CircleShape2D_oprun")
+debug_color = Color(1, 1, 1, 0)
 
 [node name="AimPivot" type="Node2D" parent="." unique_id=1289252302]
 visible = false
@@ -97,7 +108,40 @@ target_position = Vector2(610, 0)
 collision_mask = 4
 collide_with_areas = true
 
+[node name="Sword" type="Node2D" parent="." unique_id=1903200265]
+unique_name_in_owner = true
+position = Vector2(0, -16)
+script = ExtResource("4_a8ls1")
+
+[node name="aim pivot" type="Node2D" parent="Sword" unique_id=793988155]
+
+[node name="Arrow" type="Sprite2D" parent="Sword/aim pivot" unique_id=835138549]
+visible = false
+position = Vector2(-112, 1.3642428e-12)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_qhqgy")
+
+[node name="RayCast" type="RayCast2D" parent="Sword/aim pivot" unique_id=91397134]
+visible = false
+target_position = Vector2(610, 0)
+collision_mask = 4
+collide_with_areas = true
+
+[node name="hit area" type="Area2D" parent="Sword" unique_id=607810118]
+unique_name_in_owner = true
+position = Vector2(57.5, 0)
+collision_layer = 64
+collision_mask = 52
+
+[node name="collision" type="CollisionShape2D" parent="Sword/hit area" unique_id=501965117]
+position = Vector2(20, 0)
+shape = SubResource("RectangleShape2D_0ree5")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="slash sprite" type="Sprite2D" parent="Sword" unique_id=1599834211]
+
 [node name="Hand" type="Node2D" parent="." unique_id=167739036 node_paths=PackedStringArray("aim_pivot", "ray_cast", "movement_component", "ring_manager", "hand_socket", "camera")]
+unique_name_in_owner = true
 script = ExtResource("6_fjrip")
 aim_pivot = NodePath("../AimPivot")
 ray_cast = NodePath("../AimPivot/Raycast")
@@ -125,13 +169,15 @@ collision_layer = 2
 collision_mask = 4
 
 [node name="Collision" type="CollisionShape2D" parent="Hurtbox/Area" unique_id=2012297505]
-shape = SubResource("RectangleShape2D_b1gpb")
-debug_color = Color(0.99, 0, 0.016499748, 0)
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_qfm1y")
+debug_color = Color(0.9882353, 0, 0.015686275, 0.6509804)
 
 [node name="Movement Component" type="Node" parent="." unique_id=792971925]
 script = ExtResource("4_dqkch")
 
 [node name="Camera Component" type="Node" parent="." unique_id=364050083 node_paths=PackedStringArray("camera", "body")]
+unique_name_in_owner = true
 script = ExtResource("5_qlg0r")
 camera = NodePath("../Camera")
 body = NodePath("..")
@@ -170,6 +216,7 @@ preview_time = 0.0
 position = Vector2(0, 24)
 scale = Vector2(0.24000108, 0.24000108)
 
+[connection signal="area_entered" from="Sword/hit area" to="Sword" method="_on_hit_area_area_entered"]
 [connection signal="body_entered" from="Hand/reach" to="Hand" method="_on_reach_body_entered"]
 [connection signal="body_exited" from="Hand/reach" to="Hand" method="_on_reach_body_exited"]
 [connection signal="area_entered" from="Hurtbox/Area" to="Hurtbox" method="_on_area_2d_area_entered"]

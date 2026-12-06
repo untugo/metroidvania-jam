@@ -17,7 +17,7 @@ size = Vector2(119, 11)
 
 [node name="Platform" type="RigidBody2D" unique_id=18895558]
 collision_layer = 25
-mass = 0.3
+mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_urp6f")
 inertia = 1000.0
 script = ExtResource("1_gf13d")
